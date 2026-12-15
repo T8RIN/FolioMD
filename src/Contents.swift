@@ -108,6 +108,10 @@ final class ContentsList: NSView, NSTableViewDataSource, NSTableViewDelegate {
 
   func numberOfRows(in tableView: NSTableView) -> Int { headings.count }
 
+  func tableView(_ tableView: NSTableView, rowViewForRow row: Int) -> NSTableRowView? {
+    SidebarRow()
+  }
+
   func tableView(_ tableView: NSTableView, viewFor column: NSTableColumn?, row: Int) -> NSView? {
     let label = NSTextField(
       labelWithString: headings[row].title)
@@ -175,7 +179,17 @@ extension Folio {
       at: NSPoint(x: text.textContainerOrigin.x, y: rect.minY + 36))
   }
 
+  func syncPreview() {
+    let height = text.bounds.height - editor.contentView.bounds.height + editor.contentInsets.bottom
+    guard height > 0 else { return }
+    let progress = min(1, max(0, text.visibleRect.minY / height))
+    web.callAsyncJavaScript(
+      "scrollTo(0, progress * (document.documentElement.scrollHeight - innerHeight))",
+      arguments: ["progress": progress], in: nil, in: .page)
+  }
+
   @objc func editorScrolled() {
+    if doc?.mode == .split && ready { syncPreview() }
     guard doc?.editing == true, contentsVisible, !sidebarHidden else { return }
     contents.follow(visibleSourceOffset)
   }

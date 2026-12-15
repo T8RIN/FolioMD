@@ -31,6 +31,7 @@ button{color:var(--sub);font:500 13px -apple-system;background:none;border:0;cur
 button:hover{color:var(--accent)}
 table{width:100%;border-collapse:collapse;font-size:.94em}
 th,td{padding:.58em .95em;text-align:left;min-width:6em}
+@media(max-width:560px){th,td{min-width:0;padding:.55em .6em;overflow-wrap:normal}}
 th{background:var(--panel);font-weight:600}
 td{border-top:1px solid var(--line)}
 td+td,th+th{border-left:1px solid var(--line)}

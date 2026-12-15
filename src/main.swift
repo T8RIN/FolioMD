@@ -17,6 +17,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     backing: .buffered, defer: false)
   let list = FileList()
   let divider = SidebarDivider()
+  let openButton = NSButton()
   let sidebarButton = NSButton()
   var sidebarHidden = false
   var sidebarWidth: CGFloat = max(
@@ -33,12 +34,17 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   var pendingOutline: DispatchWorkItem?
   let editor = NSTextView.scrollableTextView()
   var text: NSTextView { editor.documentView as! NSTextView }
-  let mode = NSSegmentedControl(
-    labels: [tr("Reading"), tr("Source code")], trackingMode: .selectOne, target: nil, action: nil)
+  let reading = ModeButton(title: tr("Reading"), target: nil, action: nil)
+  let source = ModeButton(title: tr("Source code"), target: nil, action: nil)
+  let split = ModeButton()
+  let resetZoom = NSButton()
+  let previewDivider = SidebarDivider()
+  var pendingPreview: DispatchWorkItem?
+  var singlePane = [NSLayoutConstraint]()
+  var splitPanes = [NSLayoutConstraint]()
   let contentsButton = NSButton()
   let saveButton = NSButton()
-  let status = NSTextField(labelWithString: "")
-  let title = NSTextField(labelWithString: "")
+  let status = WordCountLabel(labelWithString: "")
   let images = Images()
   var web: WKWebView!
   var ready = false
@@ -51,8 +57,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   func applicationWillFinishLaunching(_ notification: Notification) {
     menus()
     window.delegate = self
-    window.titleVisibility = .hidden
-    window.titlebarAppearsTransparent = true
+    window.toolbarStyle = .unified
     window.isReleasedWhenClosed = false
     window.minSize = NSSize(width: 680, height: 440)
     window.center()
@@ -103,43 +108,48 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       self, selector: #selector(editorScrolled),
       name: NSView.boundsDidChangeNotification, object: editor.contentView)
     text.textContainerInset = NSSize(width: 24, height: 24)
-    title.font = .systemFont(ofSize: 14, weight: .semibold)
-    title.lineBreakMode = .byTruncatingMiddle
-    title.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-    status.font = .monospacedDigitSystemFont(ofSize: 11, weight: .regular)
+    status.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
     status.textColor = .secondaryLabelColor
-    mode.target = self
-    mode.action = #selector(switchMode)
-    mode.toolTip = tr("Reading") + " / " + tr("Source code") + "  ⌘E"
-    let open = NSButton(
-      image: NSImage(systemSymbolName: "folder.badge.plus", accessibilityDescription: nil)!,
-      target: self, action: #selector(openFiles))
-    open.toolTip = tr("Open") + "  ⌘O"
-    saveButton.image = NSImage(
-      systemSymbolName: "square.and.arrow.down", accessibilityDescription: nil)
-    saveButton.bezelStyle = .rounded
+    resetZoom.target = self
+    resetZoom.action = #selector(restoreZoom)
+    resetZoom.toolTip = tr("Actual Size") + "  ⌘0"
+    split.image = NSImage(systemSymbolName: "rectangle.split.2x1", accessibilityDescription: nil)
+    split.toolTip = tr("Source code") + " + " + tr("Reading")
+    for button in [reading, source, split] {
+      button.target = self
+      button.action = #selector(selectMode)
+      button.isBordered = false
+      button.font = .systemFont(ofSize: 13, weight: .medium)
+      button.heightAnchor.constraint(equalToConstant: 28).isActive = true
+      button.widthAnchor.constraint(
+        equalToConstant: button === split ? 38 : button.intrinsicContentSize.width + 20
+      )
+      .isActive = true
+    }
+    openButton.image = NSImage(systemSymbolName: "folder.badge.plus", accessibilityDescription: nil)
+    openButton.target = self
+    openButton.action = #selector(openFiles)
+    openButton.toolTip = tr("Open") + "  ⌘O"
+    saveButton.image = .saveDocument
     saveButton.target = self
     saveButton.action = #selector(save)
     saveButton.toolTip = tr("Save") + "  ⌘S"
     sidebarButton.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: nil)
-    sidebarButton.bezelStyle = .rounded
     sidebarButton.target = self
     sidebarButton.action = #selector(toggleSidebar)
     sidebarButton.toolTip = tr("Toggle Sidebar") + "  ⌃⌘S"
     contentsButton.image = NSImage(
       systemSymbolName: "list.bullet.indent", accessibilityDescription: nil)
-    contentsButton.bezelStyle = .rounded
     contentsButton.target = self
     contentsButton.action = #selector(showContents)
     contentsButton.toolTip = tr("Table of Contents") + "  ⇧⌘O"
-    let bar = NSStackView(views: [
-      sidebarButton, open, title, NSView(), status, contentsButton, mode, saveButton,
-    ])
-    bar.spacing = 12
+    let toolbar = NSToolbar(identifier: "Document")
+    toolbar.displayMode = .iconOnly
+    toolbar.delegate = self
+    window.toolbar = toolbar
     let root = window.contentView!
-    let line = NSBox()
-    line.boxType = .separator
-    for v in [bar, line, sidebar, editor, web!, divider, formattingBar] {
+    let layout = window.contentLayoutGuide as! NSLayoutGuide
+    for v in [sidebar, editor, web!, previewDivider, divider, formattingBar] {
       v.translatesAutoresizingMaskIntoConstraints = false
       root.addSubview(v)
     }
@@ -149,31 +159,47 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       UserDefaults.standard.set(self.sidebarWidth, forKey: "sidebarWidth")
       self.updateSidebar()
     }
+    let balance = editor.widthAnchor.constraint(equalTo: web.widthAnchor)
+    balance.priority = .defaultHigh
+    singlePane = [
+      editor.rightAnchor.constraint(equalTo: root.rightAnchor),
+      web.leftAnchor.constraint(equalTo: sidebar.rightAnchor),
+    ]
+    splitPanes = [
+      editor.rightAnchor.constraint(equalTo: web.leftAnchor), balance,
+      editor.widthAnchor.constraint(greaterThanOrEqualToConstant: 300),
+      web.widthAnchor.constraint(greaterThanOrEqualToConstant: 220),
+    ]
+    width.priority = .init(999)
+    previewDivider.resize = { [weak self] x in
+      guard let self else { return }
+      let left = self.sidebar.frame.maxX
+      let right = self.editor.frame.width + self.web.frame.width + left
+      let position = min(right - 220, max(left + 300, x))
+      balance.constant = 2 * position - left - right
+    }
     NSLayoutConstraint.activate([
+      editor.leftAnchor.constraint(equalTo: sidebar.rightAnchor),
+      web.rightAnchor.constraint(equalTo: root.rightAnchor),
+      previewDivider.centerXAnchor.constraint(equalTo: web.leftAnchor),
+      previewDivider.widthAnchor.constraint(equalToConstant: 9),
+      previewDivider.topAnchor.constraint(equalTo: editor.topAnchor),
+      previewDivider.bottomAnchor.constraint(equalTo: editor.bottomAnchor),
       formattingBar.centerXAnchor.constraint(equalTo: editor.centerXAnchor),
       formattingBar.bottomAnchor.constraint(equalTo: editor.bottomAnchor, constant: -10),
       formattingBar.widthAnchor.constraint(lessThanOrEqualTo: editor.widthAnchor, constant: -12),
       formattingBar.heightAnchor.constraint(equalToConstant: 42),
-      bar.leftAnchor.constraint(equalTo: root.leftAnchor, constant: 91),
-      bar.rightAnchor.constraint(equalTo: root.rightAnchor, constant: -14),
-      bar.topAnchor.constraint(equalTo: root.topAnchor),
-      bar.heightAnchor.constraint(equalToConstant: 50),
-      line.topAnchor.constraint(equalTo: bar.bottomAnchor),
-      line.leadingAnchor.constraint(equalTo: root.leadingAnchor),
-      line.trailingAnchor.constraint(equalTo: root.trailingAnchor),
       divider.centerXAnchor.constraint(equalTo: sidebar.rightAnchor),
       divider.widthAnchor.constraint(equalToConstant: 9),
       divider.topAnchor.constraint(equalTo: sidebar.topAnchor),
       divider.bottomAnchor.constraint(equalTo: sidebar.bottomAnchor),
       sidebar.leftAnchor.constraint(equalTo: root.leftAnchor),
-      sidebar.topAnchor.constraint(equalTo: line.bottomAnchor),
+      sidebar.topAnchor.constraint(equalTo: layout.topAnchor),
       sidebar.bottomAnchor.constraint(equalTo: root.bottomAnchor), width,
     ])
     for v in [editor, web!] {
       NSLayoutConstraint.activate([
-        v.leftAnchor.constraint(equalTo: sidebar.rightAnchor),
-        v.rightAnchor.constraint(equalTo: root.rightAnchor),
-        v.topAnchor.constraint(equalTo: line.bottomAnchor),
+        v.topAnchor.constraint(equalTo: layout.topAnchor),
         v.bottomAnchor.constraint(equalTo: root.bottomAnchor),
       ])
     }
@@ -182,8 +208,9 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   func applicationDidFinishLaunching(_ notification: Notification) {
     NSEvent.addLocalMonitorForEvents(matching: [.magnify, .scrollWheel]) { [weak self] event in
       guard let self, event.window === self.window else { return event }
-      let view: NSView = self.doc?.editing == true ? self.editor : self.web
-      guard view.frame.contains(event.locationInWindow) else { return event }
+      let overText = !self.editor.isHidden && self.editor.frame.contains(event.locationInWindow)
+      let overPage = !self.web.isHidden && self.web.frame.contains(event.locationInWindow)
+      guard overText || overPage else { return event }
       return self.handleZoom(event) ? nil : event
     }
     if docs.isEmpty { newFile() }
@@ -223,6 +250,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       old.offset = editor.contentView.bounds.origin
       text.breakUndoCoalescing()
     }
+    pendingPreview?.cancel()
     contents.clear()
     doc = d
     selecting = true
@@ -233,7 +261,13 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       list.scrollRowToVisible(i)
     }
     selecting = false
-    mode.selectedSegment = d.editing ? 1 : 0
+    reading.state = d.editing ? .off : .on
+    source.state = d.mode == .source ? .on : .off
+    let together = d.mode == .split
+    split.state = together ? .on : .off
+    previewDivider.isHidden = !together
+    NSLayoutConstraint.deactivate(together ? singlePane : splitPanes)
+    NSLayoutConstraint.activate(together ? splitPanes : singlePane)
     if d.editing && editor.isHidden && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
       formattingBar.alphaValue = 0
       NSAnimationContext.runAnimationGroup { context in
@@ -243,7 +277,8 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     }
     formattingBar.isHidden = !d.editing
     editor.isHidden = !d.editing
-    web.isHidden = d.editing
+    web.isHidden = d.mode == .source
+    window.contentView?.layoutSubtreeIfNeeded()
     if d.editing {
       text.string = d.source
       text.font = .monospacedSystemFont(ofSize: 15 * zoom, weight: .regular)
@@ -252,28 +287,33 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       window.makeFirstResponder(text)
       refreshContents()
     } else {
+      window.makeFirstResponder(web)
+    }
+    if !web.isHidden {
       images.directory = d.url?.deletingLastPathComponent()
       render()
-      window.makeFirstResponder(web)
     }
     update()
   }
 
   func render() {
-    guard ready, let d = doc, !d.editing else { return }
+    guard ready, let d = doc, !web.isHidden else { return }
     web.callAsyncJavaScript(
       "return window.render(source,id,labels)",
       arguments: ["source": d.source, "id": d.id, "labels": [tr("Copy"), tr("Copied")]], in: nil,
       in: .page
     ) { result in
       if case .failure(let error) = result { app.presentError(error) }
-      if self.doc === d && !d.editing { self.refreshContents() }
+      guard self.doc === d else { return }
+      if d.mode == .split { self.syncPreview() }
+      if !d.editing { self.refreshContents() }
     }
   }
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     ready = true
-    if doc?.editing == true { refreshContents() } else { render() }
+    if doc?.editing == true { refreshContents() }
+    render()
   }
 
   func webView(
@@ -314,8 +354,6 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     window.title = d.title
     window.representedURL = d.url
     window.isDocumentEdited = d.dirty
-    title.stringValue = d.title + (d.dirty ? "  •" : "")
-    title.toolTip = d.url?.path
     saveButton.isEnabled = d.dirty || d.url == nil
     let count = d.source.split(whereSeparator: { $0.isWhitespace }).count
     status.stringValue = tr("Words") + " · \(count)"
@@ -325,6 +363,12 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     guard let d = doc else { return }
     let changed = d.dirty
     d.source = text.string
+    if d.mode == .split {
+      pendingPreview?.cancel()
+      let task = DispatchWorkItem { [weak self] in self?.render() }
+      pendingPreview = task
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.12, execute: task)
+    }
     if contentsVisible {
       pendingOutline?.cancel()
       let task = DispatchWorkItem { [weak self] in self?.refreshContents() }
@@ -342,6 +386,10 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   func numberOfRows(in tableView: NSTableView) -> Int { docs.count }
   func tableViewSelectionDidChange(_ notification: Notification) {
     if !selecting && docs.indices.contains(list.selectedRow) { show(docs[list.selectedRow]) }
+  }
+
+  func tableView(_ tableView: NSTableView, rowViewForRow row: Int) -> NSTableRowView? {
+    SidebarRow()
   }
 
   func tableView(_ tableView: NSTableView, viewFor column: NSTableColumn?, row: Int) -> NSView? {

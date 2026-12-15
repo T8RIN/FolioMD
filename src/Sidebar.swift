@@ -31,6 +31,14 @@ final class SidebarDivider: NSView {
   }
 }
 
+final class SidebarRow: NSTableRowView {
+  override func drawSelection(in dirtyRect: NSRect) {
+    let rect = bounds.insetBy(dx: 8, dy: 1)
+    NSColor.controlAccentColor.withAlphaComponent(0.24).setFill()
+    NSBezierPath(roundedRect: rect, xRadius: 9, yRadius: 9).fill()
+  }
+}
+
 final class FileList: NSTableView {
   var reorder: ((Int, Int) -> Void)?
   private var pressedRow = -1

@@ -85,6 +85,18 @@ extension Folio {
     let next = min(2.5, max(0.7, value))
     guard next != zoom else { return }
     zoom = next
+    let percent = Int((zoom * 100).rounded())
+    resetZoom.title = "\(percent)%"
+    if let toolbar = window.toolbar {
+      let index = toolbar.items.firstIndex { $0.itemIdentifier.rawValue == "Zoom" }
+      if let index, percent == 100 {
+        toolbar.removeItem(at: index)
+      } else if index == nil, percent != 100,
+        let position = toolbar.items.firstIndex(where: { $0.itemIdentifier.rawValue == "Mode" })
+      {
+        toolbar.insertItem(withItemIdentifier: .init("Zoom"), at: position)
+      }
+    }
     web.pageZoom = zoom
     text.font = .monospacedSystemFont(ofSize: 15 * zoom, weight: .regular)
   }
@@ -138,14 +150,20 @@ extension Folio {
     if panel.runModal() == .OK { load(panel.urls) }
   }
 
+  @objc func restoreZoom() { setZoom(1) }
+
   @objc func switchMode() {
-    guard let d = doc else { return }
+    setMode(doc?.editing == true ? .reading : .source)
+  }
+
+  func setMode(_ mode: Document.Mode) {
+    guard let d = doc, mode != d.mode else { return }
     if d.editing {
       d.cursor = text.selectedRange()
       d.offset = editor.contentView.bounds.origin
       text.breakUndoCoalescing()
     }
-    d.editing.toggle()
+    d.mode = mode
     show(d)
   }
 
@@ -184,7 +202,7 @@ extension Folio {
       try d.write(to: target)
       update()
       list.reloadData()
-      if !d.editing {
+      if d.mode != .source {
         images.directory = target.deletingLastPathComponent()
         render()
       }

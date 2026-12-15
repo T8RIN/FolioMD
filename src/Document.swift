@@ -8,7 +8,9 @@ final class Document {
   var source: String
   var saved: String
   var original: Data?
-  var editing = false
+  enum Mode { case reading, source, split }
+  var mode: Mode
+  var editing: Bool { mode != .reading }
   var cursor = NSRange(location: 0, length: 0)
   var offset = NSPoint.zero
   let undo = UndoManager()
@@ -24,7 +26,7 @@ final class Document {
     }
     source = text
     saved = text
-    editing = url == nil
+    mode = url == nil ? .source : .reading
   }
 
   func write(to target: URL) throws {
