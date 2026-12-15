@@ -24,6 +24,7 @@
 "Save changes to this file?" = "保存对此文件的更改吗？";
 "Select All" = "全选";
 "Source code" = "源代码";
+"Table of Contents" = "目录";
 "The file has been modified on disk or deleted." = "磁盘上的文件已被修改或删除。";
 "This file is already open. Choose another name." = "该文件已经打开。选择另一个名称。";
 "Toggle Sidebar" = "切换侧边栏";

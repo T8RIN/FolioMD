@@ -60,3 +60,31 @@ document.addEventListener('click',e=>{
   if(path.startsWith('#'))document.getElementById(decodeURIComponent(path.slice(1)))?.scrollIntoView()
   else if(e.isTrusted)send('link',path)
 })
+
+const headings = () => [...article.querySelectorAll('h1,h2,h3,h4,h5,h6')]
+window.outline = (source, cursor) => {
+  if (source == null) {
+    return headings().map((h,index) => ({
+      title:h.textContent, level:Number(h.tagName[1]), target:index,
+      passed:h.getBoundingClientRect().top <= 24
+    }))
+  }
+  const lines = [0]
+  for (const m of source.matchAll(/\r\n?|\n/g)) lines.push(m.index + m[0].length)
+  const tokens = md.parse(source,{})
+  const items = []
+  tokens.forEach((token,index)=>{
+    if(token.type !== 'heading_open' || !token.map) return
+    const target = lines[token.map[0]]
+    const title = tokens[index+1].children.filter(t=>t.type !== 'html_inline').map(t=>t.content).join('')
+    items.push({title,level:Number(token.tag[1]),target,passed:target<=cursor})
+  })
+  return items
+}
+window.jumpTo = index => {
+  if(index < 0) return scrollTo(0,0)
+  const h = headings()[index]
+  if(!h) return
+  for(let p=h.parentElement;p;p=p.parentElement) if(p.tagName==='DETAILS')p.open=true
+  h.scrollIntoView()
+}

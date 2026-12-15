@@ -24,6 +24,7 @@
 "Save changes to this file?" = "هل تريد حفظ التغييرات في هذا الملف؟";
 "Select All" = "تحديد الكل";
 "Source code" = "كود المصدر";
+"Table of Contents" = "جدول المحتويات";
 "The file has been modified on disk or deleted." = "تم تعديل الملف على القرص أو حذفه.";
 "This file is already open. Choose another name." = "هذا الملف مفتوح بالفعل. اختر اسمًا آخر.";
 "Toggle Sidebar" = "تبديل الشريط الجانبي";

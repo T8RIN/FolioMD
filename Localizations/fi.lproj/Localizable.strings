@@ -24,6 +24,7 @@
 "Save changes to this file?" = "Tallennetaanko muutokset tähän tiedostoon?";
 "Select All" = "Valitse kaikki";
 "Source code" = "Lähdekoodi";
+"Table of Contents" = "Sisällysluettelo";
 "The file has been modified on disk or deleted." = "Tiedostoa on muokattu levyllä tai se on poistettu.";
 "This file is already open. Choose another name." = "Tämä tiedosto on jo auki. Valitse toinen nimi.";
 "Toggle Sidebar" = "Vaihda sivupalkki";

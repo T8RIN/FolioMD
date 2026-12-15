@@ -24,6 +24,7 @@
 "Save changes to this file?" = "บันทึกการเปลี่ยนแปลงในไฟล์นี้ไหม";
 "Select All" = "เลือกทั้งหมด";
 "Source code" = "ซอร์สโค้ด";
+"Table of Contents" = "สารบัญ";
 "The file has been modified on disk or deleted." = "ไฟล์ได้รับการแก้ไขบนดิสก์หรือถูกลบ";
 "This file is already open. Choose another name." = "ไฟล์นี้เปิดอยู่แล้ว เลือกชื่ออื่น";
 "Toggle Sidebar" = "สลับแถบด้านข้าง";

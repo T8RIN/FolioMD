@@ -10,8 +10,8 @@
 <img alt="AppKit" src="https://img.shields.io/badge/AppKit-376dff?logo=xcode&logoColor=white&style=for-the-badge">
 <img alt="Markdown" src="https://img.shields.io/badge/Markdown-67ead5?logo=markdown&logoColor=101928&style=for-the-badge">
 <br><br>
-<a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Lines of code" src="https://img.shields.io/badge/721-aeff4d?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BCiAgICA8cGF0aCBkPSJNMTIuODksM0wxNC44NSwzLjRMMTEuMTEsMjFMOS4xNSwyMC42TDEyLjg5LDNNMTkuNTksMTJMMTYsOC40MVY1LjU4TDIyLjQyLDEyTDE2LDE4LjQxVjE1LjU4TDE5LjU5LDEyTTEuNTgsMTJMOCw1LjU4VjguNDFMNC40MSwxMkw4LDE1LjU4VjE4LjQxTDEuNTgsMTJaIgogICAgICAgIGZpbGw9IndoaXRlIiAvPgo8L3N2Zz4%3D&label=Lines%20of%20code&labelColor=4b731a"></a>
-<a href="https://github.com/T8RIN/FolioMD/commits/master"><img alt="Commits since v1.0.0" src="https://img.shields.io/github/commits-since/t8rin/FolioMD/v1.0.0?color=palegreen&label=Commits&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPnNvdXJjZS1jb21taXQ8L3RpdGxlPjxwYXRoIGQ9Ik0xNywxMkMxNywxNC40MiAxNS4yOCwxNi40NCAxMywxNi45VjIxSDExVjE2LjlDOC43MiwxNi40NCA3LDE0LjQyIDcsMTJDNyw5LjU4IDguNzIsNy41NiAxMSw3LjFWM0gxM1Y3LjFDMTUuMjgsNy41NiAxNyw5LjU4IDE3LDEyTTEyLDlBMywzIDAgMCwwIDksMTJBMywzIDAgMCwwIDEyLDE1QTMsMyAwIDAsMCAxNSwxMkEzLDMgMCAwLDAgMTIsOVoiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg==&labelColor=07ab4e&v=2"></a>
+<a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Lines of code" src="https://img.shields.io/badge/836-aeff4d?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BCiAgICA8cGF0aCBkPSJNMTIuODksM0wxNC44NSwzLjRMMTEuMTEsMjFMOS4xNSwyMC42TDEyLjg5LDNNMTkuNTksMTJMMTYsOC40MVY1LjU4TDIyLjQyLDEyTDE2LDE4LjQxVjE1LjU4TDE5LjU5LDEyTTEuNTgsMTJMOCw1LjU4VjguNDFMNC40MSwxMkw4LDE1LjU4VjE4LjQxTDEuNTgsMTJaIgogICAgICAgIGZpbGw9IndoaXRlIiAvPgo8L3N2Zz4%3D&label=Lines%20of%20code&labelColor=4b731a"></a>
+<a href="https://github.com/T8RIN/FolioMD/commits/master"><img alt="Commits since the initial commit" src="https://img.shields.io/github/commits-since/t8rin/FolioMD/e2b032453976df6845ee16191bce2757e574619f?color=palegreen&label=Commits&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPnNvdXJjZS1jb21taXQ8L3RpdGxlPjxwYXRoIGQ9Ik0xNywxMkMxNywxNC40MiAxNS4yOCwxNi40NCAxMywxNi45VjIxSDExVjE2LjlDOC43MiwxNi40NCA3LDE0LjQyIDcsMTJDNyw5LjU4IDguNzIsNy41NiAxMSw3LjFWM0gxM1Y3LjFDMTUuMjgsNy41NiAxNyw5LjU4IDE3LDEyTTEyLDlBMywzIDAgMCwwIDksMTJBMywzIDAgMCwwIDEyLDE1QTMsMyAwIDAsMCAxNSwxMkEzLDMgMCAwLDAgMTIsOVoiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg==&labelColor=07ab4e&v=2"></a>
 <a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/t8rin/FolioMD?style=for-the-badge&color=8ce2ff&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPndlaWdodDwvdGl0bGU+PHBhdGggZD0iTTEyLDNBNCw0IDAgMCwxIDE2LDdDMTYsNy43MyAxNS44MSw4LjQxIDE1LjQ2LDlIMThDMTguOTUsOSAxOS43NSw5LjY3IDE5Ljk1LDEwLjU2QzIxLjk2LDE4LjU3IDIyLDE4Ljc4IDIyLDE5QTIsMiAwIDAsMSAyMCwyMUg0QTIsMiAwIDAsMSAyLDE5QzIsMTguNzggMi4wNCwxOC41NyA0LjA1LDEwLjU2QzQuMjUsOS42NyA1LjA1LDkgNiw5SDguNTRDOC4xOSw4LjQxIDgsNy43MyA4LDdBNCw0IDAgMCwxIDEyLDNNMTIsNUEyLDIgMCAwLDAgMTAsN0EyLDIgMCAwLDAgMTIsOUEyLDIgMCAwLDAgMTQsN0EyLDIgMCAwLDAgMTIsNVoiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg==&labelColor=0782ab"></a>
 <br><br>
 <a href="https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg"><img alt="DMG size" src="https://img.shields.io/badge/2.9%20MiB-ff3f6f?style=for-the-badge&label=DMG%20size&logo=apple&logoColor=white&labelColor=870b2a"></a>
@@ -24,14 +24,15 @@
 
 # 🗺️ Project Overview
 
-Folio MD is a Markdown reader and editor for macOS. Open several files from Finder and read them in one window. Press **⌘E** to edit the source, then press it again to see your changes.
+Folio MD is a Markdown reader and editor for macOS. Open several notes in one window, jump between headings and switch from reading to editing with **⌘E**.
 
 </div>
 
 <p align="center">
   <img src="./artwork/banner.png" width="99%" alt="Folio MD for macOS">
-  <a href="./artwork/preview.png"><img src="./artwork/preview.png" width="49%" alt="Reading mode"></a>
-  <a href="./artwork/source.png"><img src="./artwork/source.png" width="49%" alt="Source mode"></a>
+  <a href="./artwork/preview.png"><img src="./artwork/feature-0.png" width="32.5%" alt="Read Markdown"></a>
+  <a href="#-features"><img src="./artwork/feature-1.png" width="32.5%" alt="Jump to a section"></a>
+  <a href="./artwork/source.png"><img src="./artwork/feature-2.png" width="32.5%" alt="Edit the source"></a>
 </p>
 
 <div align="center">
@@ -75,6 +76,7 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 
 - Open multiple Markdown files in one window
 - Switch between the rendered page and editable UTF-8 source without saving
+- Jump to a heading in either mode with **⇧⌘O**. Choose the file name to go back to the top.
 - Keep your place in each document while switching files
 - Search in both modes and copy code blocks with one click
 - Check for external changes before overwriting a file
@@ -97,7 +99,7 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 - Drag documents up or down to reorder them.
 - Drag the divider to resize the sidebar. Folio remembers its width.
 - Hide the sidebar with **⌃⌘S**. It disappears automatically when only one file remains.
-- Zoom in or out in either mode. Light and dark themes follow macOS.
+- Pinch on the trackpad or hold **⌘** and scroll over the document to zoom in either mode.
 
 <details>
 <summary>Keyboard shortcuts</summary>
@@ -107,8 +109,10 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 | ⌘O / ⌘N | Open files / create a note |
 | ⌃⌘S | Show or hide the sidebar |
 | ⌘1 … ⌘9 | Jump to a document |
+| ⇧⌘O | Table of contents |
 | ⌘E | Toggle reading and editing |
 | ⌘F / ⌘G | Find / next match |
+| Pinch / ⌘ + scroll | Zoom the document |
 | ⌘= / ⌘− / ⌘0 | Zoom in / out / reset |
 | ⌘S / ⇧⌘S | Save / save as |
 | ⌘W | Close the current document |

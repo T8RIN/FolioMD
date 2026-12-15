@@ -24,6 +24,7 @@
 "Save changes to this file?" = "このファイルへの変更を保存しますか?";
 "Select All" = "すべて選択";
 "Source code" = "ソースコード";
+"Table of Contents" = "目次";
 "The file has been modified on disk or deleted." = "ファイルがディスク上で変更されているか、削除されています。";
 "This file is already open. Choose another name." = "このファイルはすでに開かれています。別の名前を選択してください。";
 "Toggle Sidebar" = "サイドバーの切り替え";

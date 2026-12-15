@@ -24,6 +24,7 @@
 "Save changes to this file?" = "Kas salvestada selle faili muudatused?";
 "Select All" = "Vali kõik";
 "Source code" = "Lähtekood";
+"Table of Contents" = "Sisukord";
 "The file has been modified on disk or deleted." = "Faili on kettal muudetud või kustutatud.";
 "This file is already open. Choose another name." = "See fail on juba avatud. Vali teine nimi.";
 "Toggle Sidebar" = "Külgriba sisse- ja väljalülitamine";

@@ -26,6 +26,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   var text: NSTextView { editor.documentView as! NSTextView }
   let mode = NSSegmentedControl(
     labels: [tr("Reading"), tr("Source code")], trackingMode: .selectOne, target: nil, action: nil)
+  let contentsButton = NSButton()
   let saveButton = NSButton()
   let status = NSTextField(labelWithString: "")
   let title = NSTextField(labelWithString: "")
@@ -103,7 +104,15 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     sidebarButton.target = self
     sidebarButton.action = #selector(toggleSidebar)
     sidebarButton.toolTip = tr("Toggle Sidebar") + "  ⌃⌘S"
-    let bar = NSStackView(views: [sidebarButton, open, title, NSView(), status, mode, saveButton])
+    contentsButton.image = NSImage(
+      systemSymbolName: "list.bullet.indent", accessibilityDescription: nil)
+    contentsButton.bezelStyle = .rounded
+    contentsButton.target = self
+    contentsButton.action = #selector(showContents)
+    contentsButton.toolTip = tr("Table of Contents") + "  ⇧⌘O"
+    let bar = NSStackView(views: [
+      sidebarButton, open, title, NSView(), status, contentsButton, mode, saveButton,
+    ])
     bar.spacing = 12
     let root = window.contentView!
     let line = NSBox()
@@ -146,6 +155,12 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   }
 
   func applicationDidFinishLaunching(_ notification: Notification) {
+    NSEvent.addLocalMonitorForEvents(matching: [.magnify, .scrollWheel]) { [weak self] event in
+      guard let self, event.window === self.window else { return event }
+      let view: NSView = self.doc?.editing == true ? self.editor : self.web
+      guard view.frame.contains(event.locationInWindow) else { return event }
+      return self.handleZoom(event) ? nil : event
+    }
     if docs.isEmpty { newFile() }
     window.makeKeyAndOrderFront(nil)
     app.activate(ignoringOtherApps: true)

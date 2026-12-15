@@ -41,6 +41,8 @@ extension Folio {
     edit.addItem(withTitle: tr("Find Next"), action: #selector(findNext), keyEquivalent: "g")
     let view = menu(tr("View"))
     view.addItem(
+      withTitle: tr("Table of Contents"), action: #selector(showContents), keyEquivalent: "O")
+    view.addItem(
       withTitle: tr("Toggle Sidebar"), action: #selector(toggleSidebar), keyEquivalent: "s"
     ).keyEquivalentModifierMask = [.command, .control]
     view.addItem(
@@ -64,7 +66,25 @@ extension Folio {
   }
 
   @objc func scale(_ item: NSMenuItem) {
-    zoom = item.tag == 0 ? 1 : min(2.5, max(0.7, zoom + CGFloat(item.tag) * 0.1))
+    setZoom(item.tag == 0 ? 1 : zoom + CGFloat(item.tag) * 0.1)
+  }
+
+  func handleZoom(_ event: NSEvent) -> Bool {
+    if event.type == .magnify {
+      setZoom(zoom * (1 + event.magnification))
+      return true
+    }
+    guard event.modifierFlags.contains(.command), event.scrollingDeltaY != 0 else { return false }
+    let delta = event.scrollingDeltaY
+    let step: CGFloat = event.hasPreciseScrollingDeltas ? delta * 0.004 : (delta > 0 ? 0.1 : -0.1)
+    setZoom(zoom + step)
+    return true
+  }
+
+  func setZoom(_ value: CGFloat) {
+    let next = min(2.5, max(0.7, value))
+    guard next != zoom else { return }
+    zoom = next
     web.pageZoom = zoom
     text.font = .monospacedSystemFont(ofSize: 15 * zoom, weight: .regular)
   }
