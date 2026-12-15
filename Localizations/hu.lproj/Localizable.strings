@@ -1,5 +1,8 @@
 "About Folio MD" = "Névjegy Folio MD";
 "Actual Size" = "Valós méret";
+"Block quote" = "Blokk idézet";
+"Bold text" = "Félkövér szöveg";
+"Bulleted list" = "Felsorolásos lista";
 "Cancel" = "Mégsem";
 "Close File" = "Fájl bezárása";
 "Copied" = "Másolva";
@@ -11,7 +14,12 @@
 "Find" = "Keresés";
 "Find Next" = "Következő keresése";
 "Find in Document" = "Keresés a dokumentumban";
+"Heading" = "Cím";
 "Hide Folio MD" = "Elrejtés Folio MD";
+"Highlight text" = "Szöveg kiemelése";
+"Inline code" = "Inline kód";
+"Insert link" = "Link beszúrása";
+"Italic text" = "Dőlt szöveg";
 "New" = "Új";
 "Open" = "Megnyitás";
 "Overwrite" = "Felülírás";
@@ -23,7 +31,9 @@
 "Save As" = "Mentés másként";
 "Save changes to this file?" = "Menti a fájl módosításait?";
 "Select All" = "Összes kijelölése";
+"Show in Sidebar" = "Megjelenítés az oldalsávon";
 "Source code" = "Forráskód";
+"Strikethrough" = "Áthúzott";
 "Table of Contents" = "Tartalomjegyzék";
 "The file has been modified on disk or deleted." = "A fájlt módosították a lemezen vagy törölték.";
 "This file is already open. Choose another name." = "Ez a fájl már meg van nyitva. Válasszon másik nevet.";

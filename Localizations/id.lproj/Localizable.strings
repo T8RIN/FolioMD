@@ -1,5 +1,8 @@
 "About Folio MD" = "Tentang Folio MD";
 "Actual Size" = "Ukuran Sebenarnya";
+"Block quote" = "Blok kutipan";
+"Bold text" = "Teks tebal";
+"Bulleted list" = "Daftar berpoin";
 "Cancel" = "Batal";
 "Close File" = "Tutup Berkas";
 "Copied" = "Disalin";
@@ -11,7 +14,12 @@
 "Find" = "Cari";
 "Find Next" = "Cari Berikutnya";
 "Find in Document" = "Temukan di Dokumen";
+"Heading" = "Judul";
 "Hide Folio MD" = "Sembunyikan Folio MD";
+"Highlight text" = "Sorot teks";
+"Inline code" = "Kode sebaris";
+"Insert link" = "Sisipkan tautan";
+"Italic text" = "Teks miring";
 "New" = "Baru";
 "Open" = "Buka";
 "Overwrite" = "Timpa";
@@ -23,7 +31,9 @@
 "Save As" = "Simpan Sebagai";
 "Save changes to this file?" = "Simpan perubahan pada file ini?";
 "Select All" = "Pilih Semua";
+"Show in Sidebar" = "Tampilkan di Sidebar";
 "Source code" = "Kode sumber";
+"Strikethrough" = "Dicoret";
 "Table of Contents" = "Daftar isi";
 "The file has been modified on disk or deleted." = "File telah dimodifikasi pada disk atau dihapus.";
 "This file is already open. Choose another name." = "File ini sudah terbuka. Pilih nama lain.";

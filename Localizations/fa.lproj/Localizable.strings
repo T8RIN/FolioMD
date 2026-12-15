@@ -1,5 +1,8 @@
 "About Folio MD" = "درباره Folio MD";
 "Actual Size" = "اندازه واقعی";
+"Block quote" = "بلوک نقل قول";
+"Bold text" = "متن پررنگ";
+"Bulleted list" = "لیست گلوله شده";
 "Cancel" = "لغو";
 "Close File" = "بستن فایل";
 "Copied" = "کپی شده است";
@@ -11,7 +14,12 @@
 "Find" = "جستجو";
 "Find Next" = "بعدی را پیدا کنید";
 "Find in Document" = "در سند پیدا کنید";
+"Heading" = "سرفصل";
 "Hide Folio MD" = "پنهان کردن Folio MD";
+"Highlight text" = "متن را برجسته کنید";
+"Inline code" = "کد درون خطی";
+"Insert link" = "درج لینک";
+"Italic text" = "متن کج";
 "New" = "جدید";
 "Open" = "باز کردن";
 "Overwrite" = "رونویسی کنید";
@@ -23,7 +31,9 @@
 "Save As" = "ذخیره به عنوان";
 "Save changes to this file?" = "تغییرات در این فایل ذخیره شود؟";
 "Select All" = "انتخاب همه";
+"Show in Sidebar" = "نمایش در نوار کناری";
 "Source code" = "کد منبع";
+"Strikethrough" = "خط‌خورده";
 "Table of Contents" = "فهرست مطالب";
 "The file has been modified on disk or deleted." = "فایل روی دیسک اصلاح شده یا حذف شده است.";
 "This file is already open. Choose another name." = "این فایل قبلاً باز است. نام دیگری انتخاب کنید";

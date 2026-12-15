@@ -89,6 +89,7 @@ extension Folio {
       self.contentsHeight.constant = height
       UserDefaults.standard.set(height, forKey: "contentsHeight")
     }
+    contents.onClose = { [weak self] in self?.toggleContents() }
     contents.onJump = { [weak self] target in self?.jump(target) }
   }
 
@@ -96,34 +97,53 @@ extension Folio {
     contentsVisible = !contentsVisible || sidebarHidden
     sidebarHidden = false
     UserDefaults.standard.set(contentsVisible, forKey: "contentsVisible")
-    updateSidebar()
+    updateSidebar(animated: true)
     refreshContents()
   }
 
   @objc func toggleSidebar() {
     guard docs.count > 1 || contentsVisible else { return }
     sidebarHidden.toggle()
-    updateSidebar()
+    updateSidebar(animated: true)
     if !sidebarHidden { refreshContents() }
   }
 
-  func updateSidebar() {
+  func updateSidebar(animated: Bool = false) {
     let single = docs.count < 2
     let hidden = (single && !contentsVisible) || sidebarHidden
     sidebarButton.isEnabled = !single || contentsVisible
-    contentsButton.state = contentsVisible && !hidden ? .on : .off
+    let pinned = contentsVisible && !hidden
+    contentsButton.image = NSImage(
+      systemSymbolName: pinned ? "pin.fill" : "list.bullet.indent", accessibilityDescription: nil)
+    contentsButton.contentTintColor = pinned ? .controlAccentColor : nil
     files.isHidden = single
-    contents.isHidden = !contentsVisible
+    if contentsVisible { contents.isHidden = false }
     splitter.isHidden = single || !contentsVisible
     contentsHeight.isActive = !single || !contentsVisible
     filesMinimum.isActive = !single
     filesCollapsed.isActive = single && contentsVisible
     let preferred = UserDefaults.standard.object(forKey: "contentsHeight") as? CGFloat ?? 310
-    contentsHeight.constant =
-      contentsVisible ? preferred : 0
-    sidebar.isHidden = hidden
+    let height = contentsVisible ? preferred : 0
+    let targetWidth = hidden ? 0 : sidebarWidth
+    if !hidden { sidebar.isHidden = false }
     divider.isHidden = hidden
-    width.constant = hidden ? 0 : sidebarWidth
+    if animated && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+      NSAnimationContext.runAnimationGroup { context in
+        context.duration = 0.2
+        context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        width.animator().constant = targetWidth
+        if !single { contentsHeight.animator().constant = height }
+      } completionHandler: { [weak self] in
+        guard let self else { return }
+        self.sidebar.isHidden = self.sidebarHidden || (self.docs.count < 2 && !self.contentsVisible)
+        self.contents.isHidden = !self.contentsVisible
+      }
+    } else {
+      width.constant = targetWidth
+      contentsHeight.constant = height
+      sidebar.isHidden = hidden
+      contents.isHidden = !contentsVisible
+    }
   }
 
   func moveFile(from: Int, to: Int) {

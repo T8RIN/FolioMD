@@ -1,5 +1,8 @@
 "About Folio MD" = "Про програму Folio MD";
 "Actual Size" = "Фактичний розмір";
+"Block quote" = "Блокова цитата";
+"Bold text" = "Жирний текст";
+"Bulleted list" = "Маркірований список";
 "Cancel" = "Скасувати";
 "Close File" = "Закрити файл";
 "Copied" = "Скопійовано";
@@ -11,7 +14,12 @@
 "Find" = "Знайти";
 "Find Next" = "Знайти далі";
 "Find in Document" = "Знайти в документі";
+"Heading" = "Заголовок";
 "Hide Folio MD" = "Сховати Folio MD";
+"Highlight text" = "Виділіть текст";
+"Inline code" = "Вбудований код";
+"Insert link" = "Вставте посилання";
+"Italic text" = "Текст курсивом";
 "New" = "Новий";
 "Open" = "Відкрити";
 "Overwrite" = "Перезаписати";
@@ -23,7 +31,9 @@
 "Save As" = "Зберегти як";
 "Save changes to this file?" = "Зберегти зміни в цьому файлі?";
 "Select All" = "Вибрати все";
+"Show in Sidebar" = "Показати на бічній панелі";
 "Source code" = "Вихідний код";
+"Strikethrough" = "Закреслення";
 "Table of Contents" = "Зміст";
 "The file has been modified on disk or deleted." = "Файл було змінено на диску або видалено.";
 "This file is already open. Choose another name." = "Цей файл уже відкрито. Виберіть інше ім'я.";

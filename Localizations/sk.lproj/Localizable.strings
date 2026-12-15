@@ -1,5 +1,8 @@
 "About Folio MD" = "O Folio MD";
 "Actual Size" = "Skutočná veľkosť";
+"Block quote" = "Bloková citácia";
+"Bold text" = "Tučný text";
+"Bulleted list" = "Zoznam s odrážkami";
 "Cancel" = "Zrušiť";
 "Close File" = "Zavrieť súbor";
 "Copied" = "Skopírované";
@@ -11,7 +14,12 @@
 "Find" = "Nájsť";
 "Find Next" = "Nájsť ďalšie";
 "Find in Document" = "Nájsť v dokumente";
+"Heading" = "Nadpis";
 "Hide Folio MD" = "Skryť Folio MD";
+"Highlight text" = "Zvýraznite text";
+"Inline code" = "Vložený kód";
+"Insert link" = "Vložiť odkaz";
+"Italic text" = "Kurzíva";
 "New" = "Nový";
 "Open" = "Otvoriť";
 "Overwrite" = "Prepísať";
@@ -23,7 +31,9 @@
 "Save As" = "Uložiť ako";
 "Save changes to this file?" = "Chcete uložiť zmeny tohto súboru?";
 "Select All" = "Vybrať všetko";
+"Show in Sidebar" = "Zobraziť na bočnom paneli";
 "Source code" = "Zdrojový kód";
+"Strikethrough" = "Prečiarknuté";
 "Table of Contents" = "Obsah";
 "The file has been modified on disk or deleted." = "Súbor bol na disku upravený alebo odstránený.";
 "This file is already open. Choose another name." = "Tento súbor je už otvorený. Vyberte iné meno.";

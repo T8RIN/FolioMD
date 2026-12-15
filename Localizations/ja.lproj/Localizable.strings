@@ -1,5 +1,8 @@
 "About Folio MD" = "Folio MDについて";
 "Actual Size" = "実際のサイズ";
+"Block quote" = "ブロック引用";
+"Bold text" = "太字のテキスト";
+"Bulleted list" = "箇条書きリスト";
 "Cancel" = "キャンセル";
 "Close File" = "ファイルを閉じる";
 "Copied" = "コピーしました";
@@ -11,7 +14,12 @@
 "Find" = "検索";
 "Find Next" = "次を検索";
 "Find in Document" = "ドキュメント内で検索";
+"Heading" = "見出し";
 "Hide Folio MD" = "Folio MDを隠す";
+"Highlight text" = "テキストを強調表示する";
+"Inline code" = "インラインコード";
+"Insert link" = "リンクを挿入";
+"Italic text" = "斜体のテキスト";
 "New" = "新規";
 "Open" = "開く";
 "Overwrite" = "上書き";
@@ -23,7 +31,9 @@
 "Save As" = "名前を付けて保存";
 "Save changes to this file?" = "このファイルへの変更を保存しますか?";
 "Select All" = "すべて選択";
+"Show in Sidebar" = "サイドバーに表示";
 "Source code" = "ソースコード";
+"Strikethrough" = "取り消し線";
 "Table of Contents" = "目次";
 "The file has been modified on disk or deleted." = "ファイルがディスク上で変更されているか、削除されています。";
 "This file is already open. Choose another name." = "このファイルはすでに開かれています。別の名前を選択してください。";

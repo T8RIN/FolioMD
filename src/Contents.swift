@@ -18,58 +18,104 @@ struct Heading {
   }
 }
 
-final class ContentsList: NSScrollView, NSTableViewDataSource, NSTableViewDelegate {
+final class ContentsList: NSView, NSTableViewDataSource, NSTableViewDelegate {
   private let table = NSTableView()
+  private let scroll = NSScrollView()
+  private let title: NSButton
+  private let close: NSButton
+  var onClose: (() -> Void)?
   private var headings = [Heading]()
   var onJump: ((Int) -> Void)?
 
   override init(frame: NSRect) {
+    title = NSButton(title: tr("Table of Contents"), target: nil, action: #selector(goToTop))
+    title.isBordered = false
+    title.contentTintColor = .secondaryLabelColor
+    title.font = .systemFont(ofSize: 12, weight: .semibold)
+    title.lineBreakMode = .byTruncatingTail
+    title.alignment = .left
+    close = NSButton(
+      image: NSImage(systemSymbolName: "xmark.circle.fill", accessibilityDescription: nil)!,
+      target: nil, action: #selector(dismiss))
+    close.isBordered = false
+    close.contentTintColor = .secondaryLabelColor
     super.init(frame: frame)
+    wantsLayer = true
+    layer?.masksToBounds = true
+    title.target = self
+    close.target = self
+    addSubview(scroll)
+    addSubview(title)
+    addSubview(close)
     table.addTableColumn(NSTableColumn(identifier: NSUserInterfaceItemIdentifier("Heading")))
     table.headerView = nil
-    table.style = .sourceList
+    table.style = .inset
+    table.backgroundColor = .clear
+    scroll.drawsBackground = false
     table.rowHeight = 28
     table.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
     table.dataSource = self
     table.delegate = self
     table.target = self
     table.action = #selector(selectHeading)
-    documentView = table
-    hasVerticalScroller = true
-    autohidesScrollers = true
+    scroll.documentView = table
+    scroll.hasVerticalScroller = true
+    scroll.autohidesScrollers = true
     table.sizeLastColumnToFit()
   }
 
   required init?(coder: NSCoder) { nil }
 
+  override func layout() {
+    super.layout()
+    title.frame = NSRect(x: 20, y: bounds.height - 36, width: max(0, bounds.width - 58), height: 32)
+    close.frame = NSRect(x: bounds.width - 34, y: bounds.height - 32, width: 24, height: 24)
+    scroll.frame = NSRect(x: 0, y: 0, width: bounds.width, height: max(0, bounds.height - 36))
+  }
+
+  @objc private func dismiss() { onClose?() }
+  @objc private func goToTop() { onJump?(-1) }
+
   func clear() {
     headings = []
     table.deselectAll(nil)
     table.reloadData()
-    contentView.scroll(to: .zero)
+    scroll.contentView.scroll(to: .zero)
   }
 
   func display(_ entries: [Heading]) {
     headings = entries
     table.reloadData()
-    if let row = headings.lastIndex(where: { $0.passed }) {
-      table.selectRowIndexes(IndexSet(integer: row + 1), byExtendingSelection: false)
+    follow(entries.last(where: { $0.passed })?.target ?? -1, force: true)
+  }
+
+  func follow(_ position: Int, force: Bool = false) {
+    var low = 0
+    var high = headings.count
+    while low < high {
+      let mid = (low + high) / 2
+      if headings[mid].target <= position { low = mid + 1 } else { high = mid }
+    }
+    let row = low - 1
+    guard force || table.selectedRow != row else { return }
+    if row >= 0 {
+      table.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
+      table.scrollRowToVisible(row)
     } else {
       table.deselectAll(nil)
     }
   }
 
-  func numberOfRows(in tableView: NSTableView) -> Int { headings.count + 1 }
+  func numberOfRows(in tableView: NSTableView) -> Int { headings.count }
 
   func tableView(_ tableView: NSTableView, viewFor column: NSTableColumn?, row: Int) -> NSView? {
     let label = NSTextField(
-      labelWithString: row == 0 ? tr("Table of Contents") : headings[row - 1].title)
+      labelWithString: headings[row].title)
     label.lineBreakMode = .byTruncatingTail
     label.toolTip = label.stringValue
     label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-    let level = row == 0 ? 0 : headings[row - 1].level
-    label.font = .systemFont(ofSize: row == 0 ? 12 : 13, weight: level <= 1 ? .semibold : .regular)
-    if row == 0 { label.textColor = .secondaryLabelColor }
+    let level = headings[row].level
+    label.font = .systemFont(ofSize: 13, weight: level <= 1 ? .semibold : .regular)
     let stack = NSStackView(views: [label])
     stack.edgeInsets = NSEdgeInsets(
       top: 0, left: 6 + CGFloat(max(0, level - 1)) * 12, bottom: 0, right: 4)
@@ -79,7 +125,7 @@ final class ContentsList: NSScrollView, NSTableViewDataSource, NSTableViewDelega
   @objc private func selectHeading() {
     let row = table.selectedRow
     guard row >= 0 else { return }
-    onJump?(row == 0 ? -1 : headings[row - 1].target)
+    onJump?(headings[row].target)
   }
 }
 
@@ -101,6 +147,12 @@ extension Folio {
         item.tag = target
         return item
       }
+      let pin = menu.addItem(
+        withTitle: tr("Show in Sidebar"), action: #selector(self.toggleContents), keyEquivalent: "")
+      pin.target = self
+      pin.image = NSImage(systemSymbolName: "pin", accessibilityDescription: nil)
+      pin.state = self.contentsVisible && !self.sidebarHidden ? .on : .off
+      menu.addItem(.separator())
       var current = add(document.title, -1)
       if !headings.isEmpty { menu.addItem(.separator()) }
       for heading in headings {
@@ -116,6 +168,18 @@ extension Folio {
     }
   }
 
+  private var visibleSourceOffset: Int {
+    let rect = text.visibleRect
+    if rect.minY > 0 && rect.maxY >= text.bounds.maxY - 1 { return text.string.utf16.count }
+    return text.characterIndexForInsertion(
+      at: NSPoint(x: text.textContainerOrigin.x, y: rect.minY + 36))
+  }
+
+  @objc func editorScrolled() {
+    guard doc?.editing == true, contentsVisible, !sidebarHidden else { return }
+    contents.follow(visibleSourceOffset)
+  }
+
   private func readOutline(_ completion: @escaping ([Heading]) -> Void) {
     guard ready, let document = doc else { return }
     let editing = document.editing
@@ -123,7 +187,7 @@ extension Folio {
     var args: [String: Any] = ["source": NSNull(), "cursor": 0]
     if editing {
       args["source"] = source
-      args["cursor"] = text.selectedRange().location
+      args["cursor"] = visibleSourceOffset
     }
     web.callAsyncJavaScript(
       "return window.outline(source,cursor)", arguments: args, in: nil, in: .page
@@ -143,7 +207,13 @@ extension Folio {
       window.makeFirstResponder(text)
       text.setSelectedRange(range)
       text.scrollRangeToVisible(range)
-      text.centerSelectionInVisibleArea(nil)
+      if let layout = text.layoutManager, let container = text.textContainer {
+        let rect = layout.boundingRect(
+          forGlyphRange: layout.glyphRange(forCharacterRange: range, actualCharacterRange: nil),
+          in: container)
+        text.scroll(NSPoint(x: 0, y: max(0, rect.minY + text.textContainerOrigin.y - 24)))
+      }
+      contents.follow(target)
     } else {
       web.callAsyncJavaScript(
         "window.jumpTo(index)", arguments: ["index": target], in: nil, in: .page)

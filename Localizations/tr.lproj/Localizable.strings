@@ -1,5 +1,8 @@
 "About Folio MD" = "Folio MD Hakkında";
 "Actual Size" = "Gerçek Boyut";
+"Block quote" = "Alıntı bloğu";
+"Bold text" = "Kalın metin";
+"Bulleted list" = "Madde işaretli liste";
 "Cancel" = "İptal";
 "Close File" = "Dosyayı Kapat";
 "Copied" = "Kopyalandı";
@@ -11,7 +14,12 @@
 "Find" = "Bul";
 "Find Next" = "Sonrakini Bul";
 "Find in Document" = "Belgede Bul";
+"Heading" = "Başlık";
 "Hide Folio MD" = "Folio MD Gizle";
+"Highlight text" = "Metni vurgula";
+"Inline code" = "Satır içi kod";
+"Insert link" = "Bağlantı ekle";
+"Italic text" = "İtalik metin";
 "New" = "Yeni";
 "Open" = "Aç";
 "Overwrite" = "Üzerine yaz";
@@ -23,7 +31,9 @@
 "Save As" = "Farklı Kaydet";
 "Save changes to this file?" = "Bu dosyadaki değişiklikler kaydedilsin mi?";
 "Select All" = "Tümünü Seç";
+"Show in Sidebar" = "Kenar Çubuğunda Göster";
 "Source code" = "Kaynak kodu";
+"Strikethrough" = "Üstü çizili";
 "Table of Contents" = "İçindekiler";
 "The file has been modified on disk or deleted." = "Dosya diskte değiştirilmiş veya silinmiş.";
 "This file is already open. Choose another name." = "Bu dosya zaten açık. Başka bir ad seçin.";

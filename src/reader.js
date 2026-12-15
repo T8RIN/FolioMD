@@ -1,5 +1,6 @@
 import MarkdownIt from 'markdown-it'
 import footnote from 'markdown-it-footnote'
+import mark from 'markdown-it-mark'
 import tasks from 'markdown-it-task-lists'
 const math = require('@vscode/markdown-it-katex').default
 import hl from 'highlight.js'
@@ -9,7 +10,7 @@ const md = new MarkdownIt({html:true,linkify:true,highlight(code,lang){
   if(lang && hl.getLanguage(lang) && code.length<80000)
     return hl.highlight(code,{language:lang,ignoreIllegals:true}).value
   return ''
-}}).use(footnote).use(tasks).use(math,{trust:false,throwOnError:false,maxSize:30})
+}}).use(footnote).use(mark).use(tasks).use(math,{trust:false,throwOnError:false,maxSize:30})
 
 const article=document.querySelector('article')
 const send=(name,value)=>window.webkit.messageHandlers[name].postMessage(value)
@@ -50,6 +51,8 @@ window.render=(source,id,labels)=>{
     if(m){p.parentElement.className=m[1].toLowerCase();p.innerHTML=p.innerHTML.replace(m[0],'<strong>'+m[1]+'</strong><br>')}
   })
   scrollTo(0,positions.get(id)||0)
+  lastSection = null
+  measureSections()
   return [article.querySelectorAll('table').length,article.querySelectorAll('pre code span').length,article.querySelectorAll('.katex').length]
 }
 document.addEventListener('click',e=>{
@@ -62,11 +65,39 @@ document.addEventListener('click',e=>{
 })
 
 const headings = () => [...article.querySelectorAll('h1,h2,h3,h4,h5,h6')]
+let offsets = [], lastSection = null
+function currentSection(){
+  const bottom = document.documentElement.scrollHeight - innerHeight
+  if(scrollY > 0 && scrollY >= bottom - 1) return offsets.at(-1)?.index ?? -1
+  const top = scrollY + Math.min(64, innerHeight * 0.15)
+  let low = 0, high = offsets.length
+  while(low < high){
+    const middle = (low + high) >> 1
+    if(offsets[middle].y <= top) low = middle + 1
+    else high = middle
+  }
+  return offsets[low-1]?.index ?? -1
+}
+function followSection(){
+  const index = currentSection()
+  if(!active || index === lastSection) return
+  lastSection = index
+  send('section',{id:active,index})
+}
+function measureSections(){
+  offsets = headings().flatMap((h,index) =>
+    h.getClientRects().length ? [{index,y:h.getBoundingClientRect().top + scrollY}] : [])
+  followSection()
+}
+new ResizeObserver(measureSections).observe(article)
+window.addEventListener('resize',measureSections)
+window.addEventListener('scroll',followSection,{passive:true})
 window.outline = (source, cursor) => {
   if (source == null) {
+    const current = currentSection()
     return headings().map((h,index) => ({
       title:h.textContent, level:Number(h.tagName[1]), target:index,
-      passed:h.getBoundingClientRect().top <= 24
+      passed:index <= current
     }))
   }
   const lines = [0]

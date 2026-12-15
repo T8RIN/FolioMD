@@ -1,5 +1,8 @@
 "About Folio MD" = "Despre Folio MD";
 "Actual Size" = "Dimensiunea reală";
+"Block quote" = "Citat de bloc";
+"Bold text" = "Text îngroșat";
+"Bulleted list" = "Lista cu marcatori";
 "Cancel" = "Renunță";
 "Close File" = "Închide fișierul";
 "Copied" = "Copiat";
@@ -11,7 +14,12 @@
 "Find" = "Caută";
 "Find Next" = "Caută în continuare";
 "Find in Document" = "Găsiți în Document";
+"Heading" = "Titlu";
 "Hide Folio MD" = "Ascunde Folio MD";
+"Highlight text" = "Evidențiați textul";
+"Inline code" = "Cod inline";
+"Insert link" = "Introduceți linkul";
+"Italic text" = "Text italic";
 "New" = "Nou";
 "Open" = "Deschide";
 "Overwrite" = "Suprascrie";
@@ -23,7 +31,9 @@
 "Save As" = "Salvează ca";
 "Save changes to this file?" = "Salvați modificările aduse acestui fișier?";
 "Select All" = "Selectează tot";
+"Show in Sidebar" = "Afișați în bara laterală";
 "Source code" = "Cod sursă";
+"Strikethrough" = "Text tăiat";
 "Table of Contents" = "Cuprins";
 "The file has been modified on disk or deleted." = "Fișierul a fost modificat pe disc sau șters.";
 "This file is already open. Choose another name." = "Acest fișier este deja deschis. Alege alt nume.";

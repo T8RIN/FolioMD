@@ -1,5 +1,8 @@
 "About Folio MD" = "حول Folio MD";
 "Actual Size" = "الحجم الفعلي";
+"Block quote" = "اقتباس";
+"Bold text" = "نص غامق";
+"Bulleted list" = "قائمة نقطية";
 "Cancel" = "إلغاء";
 "Close File" = "إغلاق الملف";
 "Copied" = "تم النسخ";
@@ -11,7 +14,12 @@
 "Find" = "بحث";
 "Find Next" = "بحث عن التالي";
 "Find in Document" = "البحث في الوثيقة";
+"Heading" = "عنوان";
 "Hide Folio MD" = "إخفاء Folio MD";
+"Highlight text" = "تسليط الضوء على النص";
+"Inline code" = "رمز مضمن";
+"Insert link" = "أدخل الرابط";
+"Italic text" = "نص مائل";
 "New" = "جديد";
 "Open" = "فتح";
 "Overwrite" = "الكتابة فوق";
@@ -23,7 +31,9 @@
 "Save As" = "حفظ باسم";
 "Save changes to this file?" = "هل تريد حفظ التغييرات في هذا الملف؟";
 "Select All" = "تحديد الكل";
+"Show in Sidebar" = "عرض في الشريط الجانبي";
 "Source code" = "كود المصدر";
+"Strikethrough" = "يتوسطه خط";
 "Table of Contents" = "جدول المحتويات";
 "The file has been modified on disk or deleted." = "تم تعديل الملف على القرص أو حذفه.";
 "This file is already open. Choose another name." = "هذا الملف مفتوح بالفعل. اختر اسمًا آخر.";

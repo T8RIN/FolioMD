@@ -40,3 +40,4 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .katex-display{overflow:auto;padding:.35em}
 .footnotes{font-size:.88em;color:var(--sub)}
 ::selection{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+mark{color:inherit;background:color-mix(in srgb,#ffc229 38%,transparent);border-radius:.2em;padding:0 .1em}

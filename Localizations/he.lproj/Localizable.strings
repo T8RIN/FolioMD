@@ -1,5 +1,8 @@
 "About Folio MD" = "אודות Folio MD";
 "Actual Size" = "גודל בפועל";
+"Block quote" = "בלוק ציטוט";
+"Bold text" = "טקסט מודגש";
+"Bulleted list" = "רשימת תבליטים";
 "Cancel" = "ביטול";
 "Close File" = "סגור קובץ";
 "Copied" = "הועתק";
@@ -11,7 +14,12 @@
 "Find" = "חפש";
 "Find Next" = "מצא את הבא";
 "Find in Document" = "מצא במסמך";
+"Heading" = "כּוֹתֶרֶת";
 "Hide Folio MD" = "הסתר Folio MD";
+"Highlight text" = "הדגש טקסט";
+"Inline code" = "קוד מוטבע";
+"Insert link" = "הכנס קישור";
+"Italic text" = "טקסט נטוי";
 "New" = "חדש";
 "Open" = "פתח";
 "Overwrite" = "החלף";
@@ -23,7 +31,9 @@
 "Save As" = "שמור בשם";
 "Save changes to this file?" = "האם לשמור שינויים בקובץ הזה?";
 "Select All" = "בחר הכל";
+"Show in Sidebar" = "הצג בסרגל הצד";
 "Source code" = "קוד מקור";
+"Strikethrough" = "קו חוצה";
 "Table of Contents" = "תוכן עניינים";
 "The file has been modified on disk or deleted." = "הקובץ השתנה בדיסק או נמחק.";
 "This file is already open. Choose another name." = "הקובץ הזה כבר פתוח. בחר שם אחר.";

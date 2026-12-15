@@ -1,5 +1,8 @@
 "About Folio MD" = "Về Folio MD";
 "Actual Size" = "Kích thước thực tế";
+"Block quote" = "Khối trích dẫn";
+"Bold text" = "Văn bản in đậm";
+"Bulleted list" = "Danh sách có dấu đầu dòng";
 "Cancel" = "Hủy bỏ";
 "Close File" = "Đóng tệp";
 "Copied" = "Đã sao chép";
@@ -11,7 +14,12 @@
 "Find" = "Tìm";
 "Find Next" = "Tìm tiếp theo";
 "Find in Document" = "Tìm trong tài liệu";
+"Heading" = "Tiêu đề";
 "Hide Folio MD" = "Ẩn Folio MD";
+"Highlight text" = "Đánh dấu văn bản";
+"Inline code" = "Mã nội tuyến";
+"Insert link" = "Chèn liên kết";
+"Italic text" = "Văn bản in nghiêng";
 "New" = "Mới";
 "Open" = "Mở";
 "Overwrite" = "Ghi đè";
@@ -23,7 +31,9 @@
 "Save As" = "Lưu dưới dạng";
 "Save changes to this file?" = "Lưu các thay đổi vào tập tin này?";
 "Select All" = "Chọn tất cả";
+"Show in Sidebar" = "Hiển thị trong Thanh bên";
 "Source code" = "Mã nguồn";
+"Strikethrough" = "Gạch ngang";
 "Table of Contents" = "Mục lục";
 "The file has been modified on disk or deleted." = "Tệp đã được sửa đổi trên đĩa hoặc bị xóa.";
 "This file is already open. Choose another name." = "Tập tin này đã được mở. Chọn một tên khác.";

@@ -1,5 +1,8 @@
 "About Folio MD" = "О программе Folio MD";
 "Actual Size" = "Сбросить масштаб";
+"Block quote" = "Цитата";
+"Bold text" = "Жирный";
+"Bulleted list" = "Маркированный список";
 "Cancel" = "Отмена";
 "Close File" = "Закрыть файл";
 "Copied" = "Скопировано";
@@ -11,7 +14,12 @@
 "Find" = "Найти";
 "Find Next" = "Найти далее";
 "Find in Document" = "Найти в документе";
+"Heading" = "Заголовок";
 "Hide Folio MD" = "Скрыть Folio MD";
+"Highlight text" = "Выделить маркером";
+"Inline code" = "Встроенный код";
+"Insert link" = "Вставить ссылку";
+"Italic text" = "Курсив";
 "New" = "Новый";
 "Open" = "Открыть";
 "Overwrite" = "Перезаписать";
@@ -23,7 +31,9 @@
 "Save As" = "Сохранить как";
 "Save changes to this file?" = "Сохранить изменения в файле?";
 "Select All" = "Выделить всё";
+"Show in Sidebar" = "Показывать в боковой панели";
 "Source code" = "Исходник";
+"Strikethrough" = "Зачёркнутый";
 "Table of Contents" = "Содержание";
 "The file has been modified on disk or deleted." = "Файл изменён на диске или удалён";
 "This file is already open. Choose another name." = "Этот файл уже открыт. Выбери другое имя.";

@@ -1,5 +1,8 @@
 "About Folio MD" = "О програму Folio MD";
 "Actual Size" = "Стварна величина";
+"Block quote" = "Блок цитат";
+"Bold text" = "Подебљани текст";
+"Bulleted list" = "Листа за набрајање";
 "Cancel" = "Откажи";
 "Close File" = "Затвори датотеку";
 "Copied" = "Копирано";
@@ -11,7 +14,12 @@
 "Find" = "Пронађи";
 "Find Next" = "Пронађи следеће";
 "Find in Document" = "Пронађи у документу";
+"Heading" = "Наслов";
 "Hide Folio MD" = "Сакриј Folio MD";
+"Highlight text" = "Истакните текст";
+"Inline code" = "Инлине код";
+"Insert link" = "Уметните везу";
+"Italic text" = "Курзив текст";
 "New" = "Ново";
 "Open" = "Отвори";
 "Overwrite" = "Препиши";
@@ -23,7 +31,9 @@
 "Save As" = "Сачувај као";
 "Save changes to this file?" = "Сачувати промене у овој датотеци?";
 "Select All" = "Изабери све";
+"Show in Sidebar" = "Прикажи на бочној траци";
 "Source code" = "Изворни код";
+"Strikethrough" = "Прецртано";
 "Table of Contents" = "Садржај";
 "The file has been modified on disk or deleted." = "Датотека је измењена на диску или избрисана.";
 "This file is already open. Choose another name." = "Ова датотека је већ отворена. Изаберите друго име.";

@@ -1,5 +1,8 @@
 "About Folio MD" = "Tungkol sa Folio MD";
 "Actual Size" = "Aktwal na Sukat";
+"Block quote" = "Siping bloke";
+"Bold text" = "Bold text";
+"Bulleted list" = "Naka-bullet na listahan";
 "Cancel" = "Kanselahin";
 "Close File" = "Isara ang File";
 "Copied" = "Kinopya";
@@ -11,7 +14,12 @@
 "Find" = "Hanapin";
 "Find Next" = "Hanapin ang Susunod";
 "Find in Document" = "Hanapin sa Dokumento";
+"Heading" = "Heading";
 "Hide Folio MD" = "Itago Folio MD";
+"Highlight text" = "I-highlight ang teksto";
+"Inline code" = "Inline na code";
+"Insert link" = "Ipasok ang link";
+"Italic text" = "Italic na teksto";
 "New" = "Bago";
 "Open" = "Buksan";
 "Overwrite" = "I-overwrite";
@@ -23,7 +31,9 @@
 "Save As" = "I-save Bilang";
 "Save changes to this file?" = "I-save ang mga pagbabago sa file na ito?";
 "Select All" = "Piliin ang Lahat";
+"Show in Sidebar" = "Ipakita sa Sidebar";
 "Source code" = "Source code";
+"Strikethrough" = "Strikethrough";
 "Table of Contents" = "Talaan ng mga Nilalaman";
 "The file has been modified on disk or deleted." = "Ang file ay binago sa disk o tinanggal.";
 "This file is already open. Choose another name." = "Nakabukas na ang file na ito. Pumili ng ibang pangalan.";

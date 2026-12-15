@@ -1,5 +1,8 @@
 "About Folio MD" = "Folio MD Туралы";
 "Actual Size" = "Нақты өлшем";
+"Block quote" = "Блок цитата";
+"Bold text" = "Қалың мәтін";
+"Bulleted list" = "Маркерленген тізім";
 "Cancel" = "Болдырмау";
 "Close File" = "Файлды жабу";
 "Copied" = "Көшірілді";
@@ -11,7 +14,12 @@
 "Find" = "Табу";
 "Find Next" = "Келесіні табу";
 "Find in Document" = "Құжаттан табу";
+"Heading" = "Айдар";
 "Hide Folio MD" = "Folio MD Жасыру";
+"Highlight text" = "Мәтінді бөлектеңіз";
+"Inline code" = "Кірістірілген код";
+"Insert link" = "Сілтемені енгізу";
+"Italic text" = "Көлбеу мәтін";
 "New" = "Жаңа";
 "Open" = "Ашу";
 "Overwrite" = "Үстіне жазу";
@@ -23,7 +31,9 @@
 "Save As" = "Басқаша сақтау";
 "Save changes to this file?" = "Осы файлға өзгертулер сақталсын ба?";
 "Select All" = "Барлығын таңдау";
+"Show in Sidebar" = "Бүйірлік тақтада көрсету";
 "Source code" = "Бастапқы код";
+"Strikethrough" = "Сызылған мәтін";
 "Table of Contents" = "Мазмұны";
 "The file has been modified on disk or deleted." = "Файл дискіде өзгертілген немесе жойылған.";
 "This file is already open. Choose another name." = "Бұл файл әлдеқашан ашық. Басқа атауды таңдаңыз.";

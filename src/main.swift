@@ -21,7 +21,8 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   var sidebarHidden = false
   var sidebarWidth: CGFloat = max(
     150, min(400, UserDefaults.standard.object(forKey: "sidebarWidth") as? CGFloat ?? 230))
-  let sidebar = NSView()
+  let sidebar = NSVisualEffectView()
+  lazy var formattingBar = makeFormattingBar()
   let files = NSScrollView()
   let contents = ContentsList()
   let splitter = SidebarDivider()
@@ -43,7 +44,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   var ready = false
   var docs = [Document]()
   var doc: Document?
-  var width: NSLayoutConstraint!
+  lazy var width = sidebar.widthAnchor.constraint(equalToConstant: 0)
   var zoom: CGFloat = 1
   var selecting = false
 
@@ -59,7 +60,9 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     let config = WKWebViewConfiguration()
     config.websiteDataStore = .nonPersistent()
     config.setURLSchemeHandler(images, forURLScheme: "folio-image")
-    for name in ["copyCode", "link"] { config.userContentController.add(self, name: name) }
+    for name in ["copyCode", "link", "section"] {
+      config.userContentController.add(self, name: name)
+    }
     web = WKWebView(frame: .zero, configuration: config)
     web.navigationDelegate = self
     web.setValue(false, forKey: "drawsBackground")
@@ -70,7 +73,11 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     list.reorder = { [weak self] from, to in self?.moveFile(from: from, to: to) }
     list.headerView = nil
     list.rowHeight = 36
-    list.style = .sourceList
+    sidebar.material = .sidebar
+    sidebar.blendingMode = .behindWindow
+    list.style = .inset
+    list.backgroundColor = .clear
+    files.drawsBackground = false
     list.dataSource = self
     list.delegate = self
     list.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
@@ -79,6 +86,8 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     files.autohidesScrollers = true
     list.sizeLastColumnToFit()
     configureSidebar()
+    editor.automaticallyAdjustsContentInsets = false
+    editor.contentInsets = NSEdgeInsets(top: 0, left: 0, bottom: 60, right: 0)
     text.isRichText = false
     text.allowsUndo = true
     text.isAutomaticQuoteSubstitutionEnabled = false
@@ -89,6 +98,10 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     text.isIncrementalSearchingEnabled = true
     text.usesFindBar = true
     text.delegate = self
+    editor.contentView.postsBoundsChangedNotifications = true
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(editorScrolled),
+      name: NSView.boundsDidChangeNotification, object: editor.contentView)
     text.textContainerInset = NSSize(width: 24, height: 24)
     title.font = .systemFont(ofSize: 14, weight: .semibold)
     title.lineBreakMode = .byTruncatingMiddle
@@ -117,9 +130,8 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       systemSymbolName: "list.bullet.indent", accessibilityDescription: nil)
     contentsButton.bezelStyle = .rounded
     contentsButton.target = self
-    contentsButton.action = #selector(toggleContents)
-    contentsButton.setButtonType(.toggle)
-    contentsButton.toolTip = tr("Table of Contents")
+    contentsButton.action = #selector(showContents)
+    contentsButton.toolTip = tr("Table of Contents") + "  ⇧⌘O"
     let bar = NSStackView(views: [
       sidebarButton, open, title, NSView(), status, contentsButton, mode, saveButton,
     ])
@@ -127,7 +139,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     let root = window.contentView!
     let line = NSBox()
     line.boxType = .separator
-    for v in [bar, line, sidebar, editor, web!, divider] {
+    for v in [bar, line, sidebar, editor, web!, divider, formattingBar] {
       v.translatesAutoresizingMaskIntoConstraints = false
       root.addSubview(v)
     }
@@ -137,8 +149,11 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       UserDefaults.standard.set(self.sidebarWidth, forKey: "sidebarWidth")
       self.updateSidebar()
     }
-    width = sidebar.widthAnchor.constraint(equalToConstant: 0)
     NSLayoutConstraint.activate([
+      formattingBar.centerXAnchor.constraint(equalTo: editor.centerXAnchor),
+      formattingBar.bottomAnchor.constraint(equalTo: editor.bottomAnchor, constant: -10),
+      formattingBar.widthAnchor.constraint(lessThanOrEqualTo: editor.widthAnchor, constant: -12),
+      formattingBar.heightAnchor.constraint(equalToConstant: 42),
       bar.leftAnchor.constraint(equalTo: root.leftAnchor, constant: 91),
       bar.rightAnchor.constraint(equalTo: root.rightAnchor, constant: -14),
       bar.topAnchor.constraint(equalTo: root.topAnchor),
@@ -219,6 +234,14 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     }
     selecting = false
     mode.selectedSegment = d.editing ? 1 : 0
+    if d.editing && editor.isHidden && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+      formattingBar.alphaValue = 0
+      NSAnimationContext.runAnimationGroup { context in
+        context.duration = 0.18
+        formattingBar.animator().alphaValue = 1
+      }
+    }
+    formattingBar.isHidden = !d.editing
     editor.isHidden = !d.editing
     web.isHidden = d.editing
     if d.editing {
@@ -265,6 +288,14 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   func userContentController(
     _ controller: WKUserContentController, didReceive message: WKScriptMessage
   ) {
+    if message.name == "section" {
+      guard contentsVisible, !sidebarHidden, doc?.editing == false,
+        let data = message.body as? [String: Any], data["id"] as? String == doc?.id,
+        let index = data["index"] as? Int
+      else { return }
+      contents.follow(index)
+      return
+    }
     guard let value = message.body as? String else { return }
     if message.name == "copyCode" {
       NSPasteboard.general.clearContents()

@@ -1,5 +1,8 @@
 "About Folio MD" = "เกี่ยวกับ Folio MD";
 "Actual Size" = "ขนาดจริง";
+"Block quote" = "บล็อกคำพูด";
+"Bold text" = "ข้อความตัวหนา";
+"Bulleted list" = "รายการหัวข้อย่อย";
 "Cancel" = "ยกเลิก";
 "Close File" = "ปิดไฟล์";
 "Copied" = "คัดลอกแล้ว";
@@ -11,7 +14,12 @@
 "Find" = "ค้นหา";
 "Find Next" = "ค้นหาถัดไป";
 "Find in Document" = "ค้นหาในเอกสาร";
+"Heading" = "หัวเรื่อง";
 "Hide Folio MD" = "ซ่อน Folio MD";
+"Highlight text" = "เน้นข้อความ";
+"Inline code" = "รหัสอินไลน์";
+"Insert link" = "ใส่ลิงค์";
+"Italic text" = "ข้อความตัวเอียง";
 "New" = "ใหม่";
 "Open" = "เปิด";
 "Overwrite" = "เขียนทับ";
@@ -23,7 +31,9 @@
 "Save As" = "บันทึกเป็น";
 "Save changes to this file?" = "บันทึกการเปลี่ยนแปลงในไฟล์นี้ไหม";
 "Select All" = "เลือกทั้งหมด";
+"Show in Sidebar" = "แสดงในแถบด้านข้าง";
 "Source code" = "ซอร์สโค้ด";
+"Strikethrough" = "ขีดทับ";
 "Table of Contents" = "สารบัญ";
 "The file has been modified on disk or deleted." = "ไฟล์ได้รับการแก้ไขบนดิสก์หรือถูกลบ";
 "This file is already open. Choose another name." = "ไฟล์นี้เปิดอยู่แล้ว เลือกชื่ออื่น";

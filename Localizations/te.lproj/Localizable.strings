@@ -1,5 +1,8 @@
 "About Folio MD" = "Folio MD గురించి";
 "Actual Size" = "వాస్తవ పరిమాణం";
+"Block quote" = "ఉల్లేఖన బ్లాక్";
+"Bold text" = "బోల్డ్ టెక్స్ట్";
+"Bulleted list" = "బుల్లెట్ జాబితా";
 "Cancel" = "రద్దు చేయి";
 "Close File" = "ఫైల్‌ను మూసివేయండి";
 "Copied" = "కాపీ చేయబడింది";
@@ -11,7 +14,12 @@
 "Find" = "కనుగొనండి";
 "Find Next" = "తదుపరి కనుగొనండి";
 "Find in Document" = "పత్రంలో కనుగొనండి";
+"Heading" = "శీర్షిక";
 "Hide Folio MD" = "Folio MD దాచు";
+"Highlight text" = "వచనాన్ని హైలైట్ చేయండి";
+"Inline code" = "ఇన్లైన్ కోడ్";
+"Insert link" = "లింక్‌ని చొప్పించండి";
+"Italic text" = "ఇటాలిక్ టెక్స్ట్";
 "New" = "కొత్తది";
 "Open" = "తెరవండి";
 "Overwrite" = "ఓవర్రైట్ చేయండి";
@@ -23,7 +31,9 @@
 "Save As" = "ఇలా సేవ్ చేయండి";
 "Save changes to this file?" = "ఈ ఫైల్‌లో మార్పులను సేవ్ చేయాలా?";
 "Select All" = "అన్నీ ఎంచుకోండి";
+"Show in Sidebar" = "సైడ్‌బార్‌లో చూపించు";
 "Source code" = "సోర్స్ కోడ్";
+"Strikethrough" = "స్ట్రైక్‌త్రూ";
 "Table of Contents" = "విషయ సూచిక";
 "The file has been modified on disk or deleted." = "ఫైల్ డిస్క్‌లో సవరించబడింది లేదా తొలగించబడింది.";
 "This file is already open. Choose another name." = "ఈ ఫైల్ ఇప్పటికే తెరిచి ఉంది. మరొక పేరును ఎంచుకోండి.";

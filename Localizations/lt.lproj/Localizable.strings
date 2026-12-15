@@ -1,5 +1,8 @@
 "About Folio MD" = "Apie Folio MD";
 "Actual Size" = "Tikrasis dydis";
+"Block quote" = "Citatos blokas";
+"Bold text" = "Paryškintas tekstas";
+"Bulleted list" = "Sąrašas su ženkleliais";
 "Cancel" = "Atšaukti";
 "Close File" = "Uždaryti failą";
 "Copied" = "Nukopijuota";
@@ -11,7 +14,12 @@
 "Find" = "Rasti";
 "Find Next" = "Rasti kitą";
 "Find in Document" = "Rasti dokumente";
+"Heading" = "Antraštė";
 "Hide Folio MD" = "Slėpti Folio MD";
+"Highlight text" = "Paryškinkite tekstą";
+"Inline code" = "Inline kodas";
+"Insert link" = "Įterpti nuorodą";
+"Italic text" = "Kursyvas tekstas";
 "New" = "Naujas";
 "Open" = "Atidaryti";
 "Overwrite" = "Perrašyti";
@@ -23,7 +31,9 @@
 "Save As" = "Išsaugoti kaip";
 "Save changes to this file?" = "Išsaugoti šio failo pakeitimus?";
 "Select All" = "Žymėti viską";
+"Show in Sidebar" = "Rodyti šoninėje juostoje";
 "Source code" = "Šaltinio kodas";
+"Strikethrough" = "Perbraukta";
 "Table of Contents" = "Turinys";
 "The file has been modified on disk or deleted." = "Failas buvo pakeistas diske arba ištrintas.";
 "This file is already open. Choose another name." = "Šis failas jau atidarytas. Pasirinkite kitą pavadinimą.";

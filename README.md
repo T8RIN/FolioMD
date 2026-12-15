@@ -10,7 +10,7 @@
 <img alt="AppKit" src="https://img.shields.io/badge/AppKit-376dff?logo=xcode&logoColor=white&style=for-the-badge">
 <img alt="Markdown" src="https://img.shields.io/badge/Markdown-67ead5?logo=markdown&logoColor=101928&style=for-the-badge">
 <br><br>
-<a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Lines of code" src="https://img.shields.io/badge/836-aeff4d?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BCiAgICA8cGF0aCBkPSJNMTIuODksM0wxNC44NSwzLjRMMTEuMTEsMjFMOS4xNSwyMC42TDEyLjg5LDNNMTkuNTksMTJMMTYsOC40MVY1LjU4TDIyLjQyLDEyTDE2LDE4LjQxVjE1LjU4TDE5LjU5LDEyTTEuNTgsMTJMOCw1LjU4VjguNDFMNC40MSwxMkw4LDE1LjU4VjE4LjQxTDEuNTgsMTJaIgogICAgICAgIGZpbGw9IndoaXRlIiAvPgo8L3N2Zz4%3D&label=Lines%20of%20code&labelColor=4b731a"></a>
+<a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Lines of code" src="https://img.shields.io/badge/1264-aeff4d?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BCiAgICA8cGF0aCBkPSJNMTIuODksM0wxNC44NSwzLjRMMTEuMTEsMjFMOS4xNSwyMC42TDEyLjg5LDNNMTkuNTksMTJMMTYsOC40MVY1LjU4TDIyLjQyLDEyTDE2LDE4LjQxVjE1LjU4TDE5LjU5LDEyTTEuNTgsMTJMOCw1LjU4VjguNDFMNC40MSwxMkw4LDE1LjU4VjE4LjQxTDEuNTgsMTJaIgogICAgICAgIGZpbGw9IndoaXRlIiAvPgo8L3N2Zz4%3D&label=Lines%20of%20code&labelColor=4b731a"></a>
 <a href="https://github.com/T8RIN/FolioMD/commits/master"><img alt="Commits since the initial commit" src="https://img.shields.io/github/commits-since/t8rin/FolioMD/e2b032453976df6845ee16191bce2757e574619f?color=palegreen&label=Commits&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPnNvdXJjZS1jb21taXQ8L3RpdGxlPjxwYXRoIGQ9Ik0xNywxMkMxNywxNC40MiAxNS4yOCwxNi40NCAxMywxNi45VjIxSDExVjE2LjlDOC43MiwxNi40NCA3LDE0LjQyIDcsMTJDNyw5LjU4IDguNzIsNy41NiAxMSw3LjFWM0gxM1Y3LjFDMTUuMjgsNy41NiAxNyw5LjU4IDE3LDEyTTEyLDlBMywzIDAgMCwwIDksMTJBMywzIDAgMCwwIDEyLDE1QTMsMyAwIDAsMCAxNSwxMkEzLDMgMCAwLDAgMTIsOVoiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg==&labelColor=07ab4e&v=2"></a>
 <a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/t8rin/FolioMD?style=for-the-badge&color=8ce2ff&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPndlaWdodDwvdGl0bGU+PHBhdGggZD0iTTEyLDNBNCw0IDAgMCwxIDE2LDdDMTYsNy43MyAxNS44MSw4LjQxIDE1LjQ2LDlIMThDMTguOTUsOSAxOS43NSw5LjY3IDE5Ljk1LDEwLjU2QzIxLjk2LDE4LjU3IDIyLDE4Ljc4IDIyLDE5QTIsMiAwIDAsMSAyMCwyMUg0QTIsMiAwIDAsMSAyLDE5QzIsMTguNzggMi4wNCwxOC41NyA0LjA1LDEwLjU2QzQuMjUsOS42NyA1LjA1LDkgNiw5SDguNTRDOC4xOSw4LjQxIDgsNy43MyA4LDdBNCw0IDAgMCwxIDEyLDNNMTIsNUEyLDIgMCAwLDAgMTAsN0EyLDIgMCAwLDAgMTIsOUEyLDIgMCAwLDAgMTQsN0EyLDIgMCAwLDAgMTIsNVoiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg==&labelColor=0782ab"></a>
 <br><br>
@@ -75,6 +75,7 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 # ✨ Features
 
 - Open multiple Markdown files in one window
+- Select text in Source to format it with the floating toolbar. Use the marker to highlight `==important text==`.
 - Switch between the rendered page and editable UTF-8 source without saving
 - Jump to a heading in either mode with **⇧⌘O**. Choose the file name to go back to the top.
 - Keep your place in each document while switching files
@@ -98,7 +99,8 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 
 - Drag documents up or down to reorder them.
 - Drag the divider to resize the sidebar. Folio remembers its width.
-- Click the list button next to Reading to keep the table of contents below your files. Drag the horizontal divider to change its height.
+- Press **⇧⌘O** to jump to a heading, or choose **Show in Sidebar** to keep the outline open.
+- The outline follows your scroll in both modes. Drag the divider to resize it or click **×** to close it.
 - With one document open, the outline gets the whole sidebar. Press **⌃⌘S** to hide or restore it.
 - Pinch on the trackpad or hold **⌘** and scroll over the document to zoom in either mode.
 
@@ -123,7 +125,7 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 # 📚 Tech stack & Open-source libraries
 
 - **Swift · AppKit · WebKit** for the desktop interface, source editor and preview
-- [markdown-it](https://github.com/markdown-it/markdown-it) for Markdown parsing, with [footnotes](https://github.com/markdown-it/markdown-it-footnote) and [task lists](https://github.com/revin/markdown-it-task-lists)
+- [markdown-it](https://github.com/markdown-it/markdown-it) for Markdown parsing, with [footnotes](https://github.com/markdown-it/markdown-it-footnote), [highlights](https://github.com/markdown-it/markdown-it-mark) and [task lists](https://github.com/revin/markdown-it-task-lists)
 - [highlight.js](https://highlightjs.org/) for syntax highlighting
 - [KaTeX](https://katex.org/) for math typesetting
 - [DOMPurify](https://github.com/cure53/DOMPurify) for HTML sanitization

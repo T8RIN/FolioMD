@@ -1,5 +1,8 @@
 "About Folio MD" = "Om Folio MD";
 "Actual Size" = "Faktisk størrelse";
+"Block quote" = "Blokcitat";
+"Bold text" = "Fed tekst";
+"Bulleted list" = "Punktliste";
 "Cancel" = "Annuller";
 "Close File" = "Luk fil";
 "Copied" = "Kopieret";
@@ -11,7 +14,12 @@
 "Find" = "Find";
 "Find Next" = "Find næste";
 "Find in Document" = "Find i dokument";
+"Heading" = "Overskrift";
 "Hide Folio MD" = "Skjul Folio MD";
+"Highlight text" = "Fremhæv tekst";
+"Inline code" = "Inline kode";
+"Insert link" = "Indsæt link";
+"Italic text" = "Kursiv tekst";
 "New" = "Ny";
 "Open" = "Åbn";
 "Overwrite" = "Overskriv";
@@ -23,7 +31,9 @@
 "Save As" = "Gem som";
 "Save changes to this file?" = "Vil du gemme ændringer til denne fil?";
 "Select All" = "Vælg alt";
+"Show in Sidebar" = "Vis i sidebjælke";
 "Source code" = "Kildekode";
+"Strikethrough" = "Gennemstregning";
 "Table of Contents" = "Indholdsfortegnelse";
 "The file has been modified on disk or deleted." = "Filen er blevet ændret på disken eller slettet.";
 "This file is already open. Choose another name." = "Denne fil er allerede åben. Vælg et andet navn.";

@@ -1,5 +1,8 @@
 "About Folio MD" = "Folio MD 정보";
 "Actual Size" = "실제 크기";
+"Block quote" = "블록 인용";
+"Bold text" = "굵은 텍스트";
+"Bulleted list" = "글머리 기호 목록";
 "Cancel" = "취소";
 "Close File" = "파일 닫기";
 "Copied" = "복사됨";
@@ -11,7 +14,12 @@
 "Find" = "찾기";
 "Find Next" = "다음 찾기";
 "Find in Document" = "문서에서 찾기";
+"Heading" = "표제";
 "Hide Folio MD" = "Folio MD 가리기";
+"Highlight text" = "텍스트 강조 표시";
+"Inline code" = "인라인 코드";
+"Insert link" = "링크 삽입";
+"Italic text" = "기울임꼴 텍스트";
 "New" = "신규";
 "Open" = "열기";
 "Overwrite" = "덮어쓰기";
@@ -23,7 +31,9 @@
 "Save As" = "다른 이름으로 저장";
 "Save changes to this file?" = "이 파일의 변경사항을 저장하시겠습니까?";
 "Select All" = "모두 선택";
+"Show in Sidebar" = "사이드바에 표시";
 "Source code" = "소스 코드";
+"Strikethrough" = "취소선";
 "Table of Contents" = "목차";
 "The file has been modified on disk or deleted." = "파일이 디스크에서 수정되었거나 삭제되었습니다.";
 "This file is already open. Choose another name." = "이 파일은 이미 열려 있습니다. 다른 이름을 선택하세요.";

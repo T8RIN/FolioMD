@@ -1,5 +1,8 @@
 "About Folio MD" = "Teave Folio MD";
 "Actual Size" = "Tegelik suurus";
+"Block quote" = "Plokktsitaat";
+"Bold text" = "Paks tekst";
+"Bulleted list" = "Täpploend";
 "Cancel" = "Tühista";
 "Close File" = "Sule fail";
 "Copied" = "Kopeeritud";
@@ -11,7 +14,12 @@
 "Find" = "Otsi";
 "Find Next" = "Otsi järgmist";
 "Find in Document" = "Leia dokumendist";
+"Heading" = "Pealkiri";
 "Hide Folio MD" = "Peida Folio MD";
+"Highlight text" = "Tõstke tekst esile";
+"Inline code" = "Tekstisisene kood";
+"Insert link" = "Sisesta link";
+"Italic text" = "Kaldkiri";
 "New" = "Uus";
 "Open" = "Ava";
 "Overwrite" = "Kirjuta üle";
@@ -23,7 +31,9 @@
 "Save As" = "Salvesta nimega";
 "Save changes to this file?" = "Kas salvestada selle faili muudatused?";
 "Select All" = "Vali kõik";
+"Show in Sidebar" = "Kuva külgribal";
 "Source code" = "Lähtekood";
+"Strikethrough" = "Läbikriipsutatud";
 "Table of Contents" = "Sisukord";
 "The file has been modified on disk or deleted." = "Faili on kettal muudetud või kustutatud.";
 "This file is already open. Choose another name." = "See fail on juba avatud. Vali teine nimi.";

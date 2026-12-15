@@ -1,5 +1,8 @@
 "About Folio MD" = "Tietoja Folio MD";
 "Actual Size" = "Todellinen koko";
+"Block quote" = "Lohkolainaus";
+"Bold text" = "Lihavoitu teksti";
+"Bulleted list" = "Luettelomerkitty luettelo";
 "Cancel" = "Peruuta";
 "Close File" = "Sulje tiedosto";
 "Copied" = "Kopioitu";
@@ -11,7 +14,12 @@
 "Find" = "Etsi";
 "Find Next" = "Etsi seuraava";
 "Find in Document" = "Etsi asiakirjasta";
+"Heading" = "Otsikko";
 "Hide Folio MD" = "Kätke Folio MD";
+"Highlight text" = "Korosta tekstiä";
+"Inline code" = "Sisäinen koodi";
+"Insert link" = "Lisää linkki";
+"Italic text" = "Kursivoitu teksti";
 "New" = "Uusi";
 "Open" = "Avaa";
 "Overwrite" = "Korvaa";
@@ -23,7 +31,9 @@
 "Save As" = "Tallenna nimellä";
 "Save changes to this file?" = "Tallennetaanko muutokset tähän tiedostoon?";
 "Select All" = "Valitse kaikki";
+"Show in Sidebar" = "Näytä sivupalkissa";
 "Source code" = "Lähdekoodi";
+"Strikethrough" = "Yliviivattu";
 "Table of Contents" = "Sisällysluettelo";
 "The file has been modified on disk or deleted." = "Tiedostoa on muokattu levyllä tai se on poistettu.";
 "This file is already open. Choose another name." = "Tämä tiedosto on jo auki. Valitse toinen nimi.";

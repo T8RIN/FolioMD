@@ -1,5 +1,8 @@
 "About Folio MD" = "Sobre Folio MD";
 "Actual Size" = "Mida real";
+"Block quote" = "Bloc de citació";
+"Bold text" = "Text en negreta";
+"Bulleted list" = "Llista amb pics";
 "Cancel" = "Cancel·la";
 "Close File" = "Tanca el fitxer";
 "Copied" = "Copiat";
@@ -11,7 +14,12 @@
 "Find" = "Cerca";
 "Find Next" = "Cerca el següent";
 "Find in Document" = "Troba al document";
+"Heading" = "Encapçalament";
 "Hide Folio MD" = "Amaga Folio MD";
+"Highlight text" = "Ressalta el text";
+"Inline code" = "Codi en línia";
+"Insert link" = "Insereix l'enllaç";
+"Italic text" = "Text en cursiva";
 "New" = "Nou";
 "Open" = "Obre";
 "Overwrite" = "Sobreescriu";
@@ -23,7 +31,9 @@
 "Save As" = "Desa com a";
 "Save changes to this file?" = "Vols desar els canvis en aquest fitxer?";
 "Select All" = "Selecciona-ho tot";
+"Show in Sidebar" = "Mostra a la barra lateral";
 "Source code" = "Codi font";
+"Strikethrough" = "Ratllat";
 "Table of Contents" = "Taula de continguts";
 "The file has been modified on disk or deleted." = "El fitxer s'ha modificat al disc o s'ha eliminat.";
 "This file is already open. Choose another name." = "Aquest fitxer ja està obert. Trieu un altre nom.";

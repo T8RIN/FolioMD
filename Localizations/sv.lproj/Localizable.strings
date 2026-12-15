@@ -1,5 +1,8 @@
 "About Folio MD" = "Om Folio MD";
 "Actual Size" = "Verklig storlek";
+"Block quote" = "Blockcitat";
+"Bold text" = "Fet text";
+"Bulleted list" = "Punktlista";
 "Cancel" = "Avbryt";
 "Close File" = "Stäng fil";
 "Copied" = "Kopierat";
@@ -11,7 +14,12 @@
 "Find" = "Sök";
 "Find Next" = "Sök nästa";
 "Find in Document" = "Hitta i dokument";
+"Heading" = "Rubrik";
 "Hide Folio MD" = "Dölj Folio MD";
+"Highlight text" = "Markera text";
+"Inline code" = "Inline-kod";
+"Insert link" = "Infoga länk";
+"Italic text" = "Kursiv text";
 "New" = "Ny";
 "Open" = "Öppna";
 "Overwrite" = "Skriv över";
@@ -23,7 +31,9 @@
 "Save As" = "Spara som";
 "Save changes to this file?" = "Vill du spara ändringar i den här filen?";
 "Select All" = "Markera allt";
+"Show in Sidebar" = "Visa i sidofältet";
 "Source code" = "Källkod";
+"Strikethrough" = "Genomstruken";
 "Table of Contents" = "Innehållsförteckning";
 "The file has been modified on disk or deleted." = "Filen har ändrats på disk eller tagits bort.";
 "This file is already open. Choose another name." = "Den här filen är redan öppen. Välj ett annat namn.";

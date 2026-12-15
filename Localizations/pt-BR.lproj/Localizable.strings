@@ -1,5 +1,8 @@
 "About Folio MD" = "Sobre Folio MD";
 "Actual Size" = "Tamanho real";
+"Block quote" = "Citação em bloco";
+"Bold text" = "Texto em negrito";
+"Bulleted list" = "Lista com marcadores";
 "Cancel" = "Cancelar";
 "Close File" = "Fechar arquivo";
 "Copied" = "Copiado";
@@ -11,7 +14,12 @@
 "Find" = "Buscar";
 "Find Next" = "Buscar seguinte";
 "Find in Document" = "Encontrar no documento";
+"Heading" = "Cabeçalho";
 "Hide Folio MD" = "Ocultar Folio MD";
+"Highlight text" = "Destacar texto";
+"Inline code" = "Código embutido";
+"Insert link" = "Inserir link";
+"Italic text" = "Texto em itálico";
 "New" = "Novo";
 "Open" = "Abrir";
 "Overwrite" = "Substituir";
@@ -23,7 +31,9 @@
 "Save As" = "Salvar como";
 "Save changes to this file?" = "Salvar alterações neste arquivo?";
 "Select All" = "Selecionar tudo";
+"Show in Sidebar" = "Mostrar na barra lateral";
 "Source code" = "Código-fonte";
+"Strikethrough" = "Tachado";
 "Table of Contents" = "Índice";
 "The file has been modified on disk or deleted." = "O arquivo foi modificado no disco ou excluído.";
 "This file is already open. Choose another name." = "Este arquivo já está aberto. Escolha outro nome.";

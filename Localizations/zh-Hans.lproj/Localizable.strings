@@ -1,5 +1,8 @@
 "About Folio MD" = "关于 Folio MD";
 "Actual Size" = "实际尺寸";
+"Block quote" = "引用块";
+"Bold text" = "粗体文字";
+"Bulleted list" = "项目符号列表";
 "Cancel" = "取消";
 "Close File" = "关闭文件";
 "Copied" = "已复制";
@@ -11,7 +14,12 @@
 "Find" = "查找";
 "Find Next" = "查找下一个";
 "Find in Document" = "在文档中查找";
+"Heading" = "标题";
 "Hide Folio MD" = "隐藏 Folio MD";
+"Highlight text" = "突出显示文本";
+"Inline code" = "内联代码";
+"Insert link" = "插入链接";
+"Italic text" = "斜体文本";
 "New" = "新建";
 "Open" = "打开";
 "Overwrite" = "覆盖";
@@ -23,7 +31,9 @@
 "Save As" = "另存为";
 "Save changes to this file?" = "保存对此文件的更改吗？";
 "Select All" = "全选";
+"Show in Sidebar" = "在侧边栏显示";
 "Source code" = "源代码";
+"Strikethrough" = "删除线";
 "Table of Contents" = "目录";
 "The file has been modified on disk or deleted." = "磁盘上的文件已被修改或删除。";
 "This file is already open. Choose another name." = "该文件已经打开。选择另一个名称。";

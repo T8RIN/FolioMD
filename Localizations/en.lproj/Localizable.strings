@@ -1,5 +1,8 @@
 "About Folio MD" = "About Folio MD";
 "Actual Size" = "Actual Size";
+"Block quote" = "Block quote";
+"Bold text" = "Bold text";
+"Bulleted list" = "Bulleted list";
 "Cancel" = "Cancel";
 "Close File" = "Close File";
 "Copied" = "Copied";
@@ -11,7 +14,12 @@
 "Find" = "Find";
 "Find Next" = "Find Next";
 "Find in Document" = "Find in Document";
+"Heading" = "Heading";
 "Hide Folio MD" = "Hide Folio MD";
+"Highlight text" = "Highlight text";
+"Inline code" = "Inline code";
+"Insert link" = "Insert link";
+"Italic text" = "Italic text";
 "New" = "New";
 "Open" = "Open";
 "Overwrite" = "Overwrite";
@@ -23,7 +31,9 @@
 "Save As" = "Save As";
 "Save changes to this file?" = "Save changes to this file?";
 "Select All" = "Select All";
+"Show in Sidebar" = "Show in Sidebar";
 "Source code" = "Source";
+"Strikethrough" = "Strikethrough";
 "Table of Contents" = "Table of Contents";
 "The file has been modified on disk or deleted." = "The file has been modified on disk or deleted.";
 "This file is already open. Choose another name." = "This file is already open. Choose another name.";
