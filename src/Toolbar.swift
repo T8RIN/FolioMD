@@ -1,5 +1,45 @@
 import Cocoa
 
+final class DocumentWindow: NSWindow {
+  private var grabPoint: NSPoint?
+
+  override func sendEvent(_ event: NSEvent) {
+    let point = event.locationInWindow
+    switch event.type {
+    case .leftMouseDown:
+      grabPoint = nil
+      if point.y >= contentLayoutRect.maxY, !styleMask.contains(.fullScreen),
+        event.clickCount == 1, !isControl(at: point)
+      {
+        grabPoint = point
+        return
+      }
+    case .leftMouseDragged:
+      if let grabPoint {
+        let screenPoint = convertPoint(toScreen: point)
+        setFrameOrigin(NSPoint(x: screenPoint.x - grabPoint.x, y: screenPoint.y - grabPoint.y))
+        return
+      }
+    case .leftMouseUp:
+      if grabPoint != nil {
+        grabPoint = nil
+        return
+      }
+    default: break
+    }
+    super.sendEvent(event)
+  }
+
+  private func isControl(at point: NSPoint) -> Bool {
+    var hit = contentView?.superview?.hitTest(point)
+    while let view = hit {
+      if view is NSControl { return true }
+      hit = view.superview
+    }
+    return false
+  }
+}
+
 final class WordCountLabel: NSTextField {
   override var intrinsicContentSize: NSSize {
     var size = super.intrinsicContentSize

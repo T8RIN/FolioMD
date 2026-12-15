@@ -11,7 +11,7 @@ app.run()
 final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableViewDataSource,
   NSTableViewDelegate, NSTextViewDelegate, WKNavigationDelegate, WKScriptMessageHandler
 {
-  let window = NSWindow(
+  let window = DocumentWindow(
     contentRect: NSRect(x: 0, y: 0, width: 1100, height: 760),
     styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
     backing: .buffered, defer: false)
@@ -32,6 +32,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   var filesMinimum: NSLayoutConstraint!
   var contentsVisible = UserDefaults.standard.bool(forKey: "contentsVisible")
   var pendingOutline: DispatchWorkItem?
+  let backdrop = NSVisualEffectView()
   let editor = NSTextView.scrollableTextView()
   var text: NSTextView { editor.documentView as! NSTextView }
   let reading = ModeButton(title: tr("Reading"), target: nil, action: nil)
@@ -58,6 +59,8 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     menus()
     window.delegate = self
     window.toolbarStyle = .unified
+    window.titlebarAppearsTransparent = true
+    window.titlebarSeparatorStyle = .none
     window.isReleasedWhenClosed = false
     window.minSize = NSSize(width: 680, height: 440)
     window.center()
@@ -92,7 +95,6 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     list.sizeLastColumnToFit()
     configureSidebar()
     editor.automaticallyAdjustsContentInsets = false
-    editor.contentInsets = NSEdgeInsets(top: 0, left: 0, bottom: 60, right: 0)
     text.isRichText = false
     text.allowsUndo = true
     text.isAutomaticQuoteSubstitutionEnabled = false
@@ -149,7 +151,19 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     window.toolbar = toolbar
     let root = window.contentView!
     let layout = window.contentLayoutGuide as! NSLayoutGuide
-    for v in [sidebar, editor, web!, previewDivider, divider, formattingBar] {
+    backdrop.postsFrameChangedNotifications = true
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(updateToolbarInset), name: NSView.frameDidChangeNotification,
+      object: backdrop)
+    backdrop.material = .titlebar
+    backdrop.blendingMode = .withinWindow
+    let border = NSBox()
+    border.boxType = .custom
+    border.borderWidth = 0
+    border.fillColor = .labelColor.withAlphaComponent(0.16)
+    for v in [
+      sidebar, editor, web!, previewDivider, backdrop, border, divider, formattingBar,
+    ] {
       v.translatesAutoresizingMaskIntoConstraints = false
       root.addSubview(v)
     }
@@ -179,11 +193,19 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       balance.constant = 2 * position - left - right
     }
     NSLayoutConstraint.activate([
+      backdrop.topAnchor.constraint(equalTo: root.topAnchor),
+      backdrop.bottomAnchor.constraint(equalTo: layout.topAnchor),
+      backdrop.leftAnchor.constraint(equalTo: root.leftAnchor),
+      backdrop.rightAnchor.constraint(equalTo: root.rightAnchor),
+      border.topAnchor.constraint(equalTo: backdrop.bottomAnchor),
+      border.leftAnchor.constraint(equalTo: backdrop.leftAnchor),
+      border.rightAnchor.constraint(equalTo: backdrop.rightAnchor),
+      border.heightAnchor.constraint(equalToConstant: 1),
       editor.leftAnchor.constraint(equalTo: sidebar.rightAnchor),
       web.rightAnchor.constraint(equalTo: root.rightAnchor),
       previewDivider.centerXAnchor.constraint(equalTo: web.leftAnchor),
       previewDivider.widthAnchor.constraint(equalToConstant: 9),
-      previewDivider.topAnchor.constraint(equalTo: editor.topAnchor),
+      previewDivider.topAnchor.constraint(equalTo: layout.topAnchor),
       previewDivider.bottomAnchor.constraint(equalTo: editor.bottomAnchor),
       formattingBar.centerXAnchor.constraint(equalTo: editor.centerXAnchor),
       formattingBar.bottomAnchor.constraint(equalTo: editor.bottomAnchor, constant: -10),
@@ -199,10 +221,27 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     ])
     for v in [editor, web!] {
       NSLayoutConstraint.activate([
-        v.topAnchor.constraint(equalTo: layout.topAnchor),
+        v.topAnchor.constraint(equalTo: root.topAnchor),
         v.bottomAnchor.constraint(equalTo: root.bottomAnchor),
       ])
     }
+  }
+
+  @objc func updateToolbarInset() {
+    let height = backdrop.bounds.height
+    if editor.contentInsets.top != height || editor.contentInsets.bottom != 60 {
+      let offset = sourceOffset
+      editor.contentInsets = NSEdgeInsets(top: height, left: 0, bottom: 60, right: 0)
+      sourceOffset = offset
+    }
+    guard ready else { return }
+    web.callAsyncJavaScript(
+      "window.setToolbarInset(height)", arguments: ["height": height / zoom], in: nil, in: .page)
+  }
+
+  var sourceOffset: NSPoint {
+    get { NSPoint(x: 0, y: max(0, editor.contentView.bounds.minY + editor.contentInsets.top)) }
+    set { text.scroll(NSPoint(x: 0, y: newValue.y - editor.contentInsets.top)) }
   }
 
   func applicationDidFinishLaunching(_ notification: Notification) {
@@ -247,7 +286,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   func show(_ d: Document) {
     if let old = doc, old !== d, old.editing {
       old.cursor = text.selectedRange()
-      old.offset = editor.contentView.bounds.origin
+      old.offset = sourceOffset
       text.breakUndoCoalescing()
     }
     pendingPreview?.cancel()
@@ -283,7 +322,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       text.string = d.source
       text.font = .monospacedSystemFont(ofSize: 15 * zoom, weight: .regular)
       text.setSelectedRange(d.cursor)
-      text.scroll(d.offset)
+      sourceOffset = d.offset
       window.makeFirstResponder(text)
       refreshContents()
     } else {
@@ -312,6 +351,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     ready = true
+    updateToolbarInset()
     if doc?.editing == true { refreshContents() }
     render()
   }

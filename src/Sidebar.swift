@@ -41,6 +41,26 @@ final class SidebarRow: NSTableRowView {
 
 final class FileList: NSTableView {
   var reorder: ((Int, Int) -> Void)?
+  override func menu(for event: NSEvent) -> NSMenu? {
+    let index = row(at: convert(event.locationInWindow, from: nil))
+    guard let controller = delegate as? Folio, controller.docs.indices.contains(index) else {
+      return nil
+    }
+    let document = controller.docs[index]
+    let menu = NSMenu()
+    func add(_ title: String, _ action: Selector, _ image: NSImage?) {
+      let item = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
+      item.target = controller
+      item.representedObject = document
+      item.image = image
+    }
+    if document.dirty { add(tr("Save"), #selector(Folio.saveClickedFile(_:)), .saveDocument) }
+    add(
+      tr("Close File"), #selector(Folio.closeClickedFile(_:)),
+      NSImage(systemSymbolName: "xmark", accessibilityDescription: nil))
+    return menu
+  }
+
   private var pressedRow = -1
   private var moved = false
 

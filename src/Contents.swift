@@ -176,13 +176,15 @@ extension Folio {
     let rect = text.visibleRect
     if rect.minY > 0 && rect.maxY >= text.bounds.maxY - 1 { return text.string.utf16.count }
     return text.characterIndexForInsertion(
-      at: NSPoint(x: text.textContainerOrigin.x, y: rect.minY + 36))
+      at: NSPoint(x: text.textContainerOrigin.x, y: sourceOffset.y + 36))
   }
 
   func syncPreview() {
-    let height = text.bounds.height - editor.contentView.bounds.height + editor.contentInsets.bottom
+    let height =
+      text.bounds.height - editor.contentView.bounds.height + editor.contentInsets.top
+      + editor.contentInsets.bottom
     guard height > 0 else { return }
-    let progress = min(1, max(0, text.visibleRect.minY / height))
+    let progress = min(1, max(0, sourceOffset.y / height))
     web.callAsyncJavaScript(
       "scrollTo(0, progress * (document.documentElement.scrollHeight - innerHeight))",
       arguments: ["progress": progress], in: nil, in: .page)
@@ -225,7 +227,7 @@ extension Folio {
         let rect = layout.boundingRect(
           forGlyphRange: layout.glyphRange(forCharacterRange: range, actualCharacterRange: nil),
           in: container)
-        text.scroll(NSPoint(x: 0, y: max(0, rect.minY + text.textContainerOrigin.y - 24)))
+        sourceOffset = NSPoint(x: 0, y: max(0, rect.minY + text.textContainerOrigin.y - 24))
       }
       contents.follow(target)
     } else {

@@ -64,12 +64,18 @@ document.addEventListener('click',e=>{
   else if(e.isTrusted)send('link',path)
 })
 
+let toolbarInset = 0
+window.setToolbarInset = height => {
+  toolbarInset = height
+  document.documentElement.style.setProperty('--toolbar', height + 'px')
+  measureSections()
+}
 const headings = () => [...article.querySelectorAll('h1,h2,h3,h4,h5,h6')]
 let offsets = [], lastSection = null
 function currentSection(){
   const bottom = document.documentElement.scrollHeight - innerHeight
   if(scrollY > 0 && scrollY >= bottom - 1) return offsets.at(-1)?.index ?? -1
-  const top = scrollY + Math.min(64, innerHeight * 0.15)
+  const top = scrollY + toolbarInset + Math.min(64, (innerHeight - toolbarInset) * 0.15)
   let low = 0, high = offsets.length
   while(low < high){
     const middle = (low + high) >> 1

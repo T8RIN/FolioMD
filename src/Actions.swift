@@ -98,6 +98,7 @@ extension Folio {
       }
     }
     web.pageZoom = zoom
+    updateToolbarInset()
     text.font = .monospacedSystemFont(ofSize: 15 * zoom, weight: .regular)
   }
 
@@ -160,7 +161,7 @@ extension Folio {
     guard let d = doc, mode != d.mode else { return }
     if d.editing {
       d.cursor = text.selectedRange()
-      d.offset = editor.contentView.bounds.origin
+      d.offset = sourceOffset
       text.breakUndoCoalescing()
     }
     d.mode = mode
@@ -202,7 +203,7 @@ extension Folio {
       try d.write(to: target)
       update()
       list.reloadData()
-      if d.mode != .source {
+      if d === doc && d.mode != .source {
         images.directory = target.deletingLastPathComponent()
         render()
       }
@@ -215,7 +216,6 @@ extension Folio {
 
   func canClose(_ d: Document) -> Bool {
     if !d.dirty { return true }
-    if doc !== d { show(d) }
     let alert = NSAlert()
     alert.messageText = tr("Save changes to this file?")
     alert.informativeText = d.title
@@ -230,14 +230,35 @@ extension Folio {
   }
 
   @objc func closeFile() {
-    guard let d = doc, let index = docs.firstIndex(where: { $0 === d }) else { return }
+    if let doc { closeDocument(doc) }
+  }
+
+  @objc func saveClickedFile(_ item: NSMenuItem) {
+    if let d = item.representedObject as? Document, d.dirty { _ = store(d) }
+  }
+
+  @objc func closeClickedFile(_ item: NSMenuItem) {
+    if let d = item.representedObject as? Document { closeDocument(d) }
+  }
+
+  private func closeDocument(_ d: Document) {
+    guard let index = docs.firstIndex(where: { $0 === d }), let current = doc else { return }
     if docs.count == 1 {
       app.terminate(nil)
       return
     }
-    if canClose(d) {
-      docs.remove(at: index)
+    guard canClose(d) else { return }
+    docs.remove(at: index)
+    if current === d {
       show(docs[min(index, docs.count - 1)])
+    } else {
+      selecting = true
+      list.reloadData()
+      if let row = docs.firstIndex(where: { $0 === current }) {
+        list.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
+      }
+      selecting = false
+      updateSidebar()
     }
   }
 
