@@ -1,0 +1,66 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.01000,0.39000,0.94000,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Mark",
+      "layers": [
+        {
+          "image-name": "Mark.svg",
+          "name": "Mark"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.42
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
+      }
+    },
+    {
+      "name": "Folio",
+      "layers": [
+        {
+          "image-name": "Folio.svg",
+          "name": "Folio"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.42
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
+      }
+    },
+    {
+      "name": "Pages",
+      "layers": [
+        {
+          "image-name": "Pages.svg",
+          "name": "Pages"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.42
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.55
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

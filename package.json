@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.25.12",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.16.47",
+    "markdown-it": "^14.3.4",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1"
+  }
+}
