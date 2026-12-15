@@ -4,68 +4,103 @@
 
 # Folio MD
 
-**A Markdown reader and editor for macOS**
-
-Open a whole folder’s worth of notes in one window. Read first, press <kbd>⌘</kbd> <kbd>E</kbd> to edit, then jump right back.
-
-<br>
-
+<p align="center">
 <img alt="macOS 13+" src="https://img.shields.io/badge/macOS_13+-b2e8ff?logo=apple&logoColor=111827&style=for-the-badge">
 <img alt="Swift" src="https://img.shields.io/badge/Swift-ff693d?logo=swift&logoColor=white&style=for-the-badge">
 <img alt="AppKit" src="https://img.shields.io/badge/AppKit-376dff?logo=xcode&logoColor=white&style=for-the-badge">
 <img alt="Markdown" src="https://img.shields.io/badge/Markdown-67ead5?logo=markdown&logoColor=101928&style=for-the-badge">
-
 <br><br>
-
-<a href="https://github.com/T8RIN/FolioMD/commits/master"><img alt="Commits since v1.0.0" src="https://img.shields.io/github/commits-since/T8RIN/FolioMD/v1.0.0?color=adf5a4&label=commits&logo=git&style=for-the-badge"></a>
-<a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/T8RIN/FolioMD?color=8ce2ff&logo=github&style=for-the-badge"></a>
-<a href="https://github.com/T8RIN/FolioMD/tree/master/Localizations"><img alt="39 locales" src="https://img.shields.io/badge/locales-39-f5a5db?logo=googletranslate&logoColor=white&style=for-the-badge"></a>
-<a href="https://github.com/T8RIN/FolioMD/blob/master/LICENSE.md"><img alt="Apache 2.0" src="https://img.shields.io/github/license/T8RIN/FolioMD?color=ffd374&style=for-the-badge"></a>
-
+<a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Lines of code" src="https://img.shields.io/badge/721-aeff4d?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BCiAgICA8cGF0aCBkPSJNMTIuODksM0wxNC44NSwzLjRMMTEuMTEsMjFMOS4xNSwyMC42TDEyLjg5LDNNMTkuNTksMTJMMTYsOC40MVY1LjU4TDIyLjQyLDEyTDE2LDE4LjQxVjE1LjU4TDE5LjU5LDEyTTEuNTgsMTJMOCw1LjU4VjguNDFMNC40MSwxMkw4LDE1LjU4VjE4LjQxTDEuNTgsMTJaIgogICAgICAgIGZpbGw9IndoaXRlIiAvPgo8L3N2Zz4%3D&label=Lines%20of%20code&labelColor=4b731a"></a>
+<a href="https://github.com/T8RIN/FolioMD/commits/master"><img alt="Commits since v1.0.0" src="https://img.shields.io/github/commits-since/t8rin/FolioMD/v1.0.0?color=palegreen&label=Commits&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPnNvdXJjZS1jb21taXQ8L3RpdGxlPjxwYXRoIGQ9Ik0xNywxMkMxNywxNC40MiAxNS4yOCwxNi40NCAxMywxNi45VjIxSDExVjE2LjlDOC43MiwxNi40NCA3LDE0LjQyIDcsMTJDNyw5LjU4IDguNzIsNy41NiAxMSw3LjFWM0gxM1Y3LjFDMTUuMjgsNy41NiAxNyw5LjU4IDE3LDEyTTEyLDlBMywzIDAgMCwwIDksMTJBMywzIDAgMCwwIDEyLDE1QTMsMyAwIDAsMCAxNSwxMkEzLDMgMCAwLDAgMTIsOVoiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg==&labelColor=07ab4e&v=2"></a>
+<a href="https://github.com/T8RIN/FolioMD/tree/master/src"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/t8rin/FolioMD?style=for-the-badge&color=8ce2ff&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPndlaWdodDwvdGl0bGU+PHBhdGggZD0iTTEyLDNBNCw0IDAgMCwxIDE2LDdDMTYsNy43MyAxNS44MSw4LjQxIDE1LjQ2LDlIMThDMTguOTUsOSAxOS43NSw5LjY3IDE5Ljk1LDEwLjU2QzIxLjk2LDE4LjU3IDIyLDE4Ljc4IDIyLDE5QTIsMiAwIDAsMSAyMCwyMUg0QTIsMiAwIDAsMSAyLDE5QzIsMTguNzggMi4wNCwxOC41NyA0LjA1LDEwLjU2QzQuMjUsOS42NyA1LjA1LDkgNiw5SDguNTRDOC4xOSw4LjQxIDgsNy43MyA4LDdBNCw0IDAgMCwxIDEyLDNNMTIsNUEyLDIgMCAwLDAgMTAsN0EyLDIgMCAwLDAgMTIsOUEyLDIgMCAwLDAgMTQsN0EyLDIgMCAwLDAgMTIsNVoiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg==&labelColor=0782ab"></a>
 <br><br>
-
-<a href="https://github.com/T8RIN/FolioMD/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/T8RIN/FolioMD?style=for-the-badge&logo=github&color=9f54f5"></a>
-<a href="https://github.com/T8RIN/FolioMD/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/T8RIN/FolioMD/total?style=for-the-badge&color=ff9500"></a>
-<a href="https://github.com/T8RIN/FolioMD/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/T8RIN/FolioMD?style=for-the-badge&color=ffdf46"></a>
-
+<a href="https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg"><img alt="DMG size" src="https://img.shields.io/badge/2.9%20MiB-ff3f6f?style=for-the-badge&label=DMG%20size&logo=apple&logoColor=white&labelColor=870b2a"></a>
+<a href="https://github.com/T8RIN/FolioMD/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/t8rin/FolioMD/total?color=ff9500&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPmRvd25sb2FkPC90aXRsZT48cGF0aCBkPSJNNSwyMEgxOVYxOEg1TTE5LDlIMTVWM0g5VjlINUwxMiwxNkwxOSw5WiIgZmlsbD0id2hpdGUiIC8+PC9zdmc+&labelColor=a6660d"></a>
+<a href="https://github.com/T8RIN/FolioMD/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/t8rin/FolioMD?color=ffff00&style=for-the-badge&labelColor=a1a116&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPnN0YXI8L3RpdGxlPjxwYXRoIGQ9Ik0xMiwxNy4yN0wxOC4xOCwyMUwxNi41NCwxMy45N0wyMiw5LjI0TDE0LjgxLDguNjJMMTIsMkw5LjE5LDguNjJMMiw5LjI0TDcuNDUsMTMuOTdMNS44MiwyMUwxMiwxNy4yN1oiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg=="></a>
 <br><br>
+<a href="https://github.com/T8RIN/FolioMD/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/t8rin/FolioMD?color=a1168e&include_prereleases&logo=github&style=for-the-badge&labelColor=700f63"></a>
+<a href="https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg"><img alt="Download DMG for Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-a1168e?style=for-the-badge&label=Download%20DMG&labelColor=700f63&logo=apple&logoColor=white"></a>
+</p>
 
-<a href="https://github.com/T8RIN/FolioMD/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/T8RIN/FolioMD?color=ff729f&logo=github&style=for-the-badge"></a>
-<a href="https://github.com/T8RIN/FolioMD/pulls"><img alt="Pull requests" src="https://img.shields.io/github/issues-pr/T8RIN/FolioMD?color=6bdcb1&logo=git&style=for-the-badge"></a>
-<a href="https://github.com/T8RIN/FolioMD/commits/master"><img alt="Last commit" src="https://img.shields.io/github/last-commit/T8RIN/FolioMD?color=bba6ff&style=for-the-badge"></a>
+# 🗺️ Project Overview
 
-<br><br>
+Folio MD is a Markdown reader and editor for macOS. Open several files from Finder and read them in one window. Press **⌘E** to edit the source, then press it again to see your changes.
 
-<a href="https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg"><img alt="Download DMG for Apple Silicon" src="https://img.shields.io/badge/Download_DMG-Apple_Silicon-087ef5?style=for-the-badge&logo=apple&logoColor=white"></a>
-
-<br><br>
-
-<a href="#reading">Reading</a> · <a href="#editing">Editing</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#languages">Languages</a> · <a href="#install">Install</a> · <a href="#build">Build</a>
-
-<br><br>
-
-<img src="./artwork/preview.png" width="960" alt="Four Markdown files in Folio MD with a tip, exposure table and highlighted Kotlin code">
 </div>
 
-## Reading
+<p align="center">
+  <img src="./artwork/banner.png" width="99%" alt="Folio MD for macOS">
+  <a href="./artwork/preview.png"><img src="./artwork/preview.png" width="49%" alt="Reading mode"></a>
+  <a href="./artwork/source.png"><img src="./artwork/source.png" width="49%" alt="Source mode"></a>
+</p>
 
-Select several Markdown files in Finder and open them together. The sidebar appears with the second file and disappears when only one is left. Each document keeps its own reading position while open.
+<div align="center">
 
-**Arrange your workspace** · Drag a file up or down to reorder it. Drag the divider to resize the sidebar. Folio remembers its width, even after you quit. Click the sidebar button to give the page the full window.
+# 📲 Download
 
-- Tables, task lists, footnotes, collapsible sections and GitHub-style alerts
-- Syntax highlighting with a copy button on every code block
-- Inline and display math with KaTeX
-- Light and dark themes that follow macOS
-- Local images inside the document folder and remote images over HTTPS
+**macOS 13+ · Apple Silicon**
 
-## Editing
+<a href="https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg"><img src="./artwork/github.svg" height="60" alt="Download FolioMD.dmg from GitHub"></a>
 
-Press **⌘E** to edit the UTF-8 source. Switch back to see the result before saving. You can move between files without losing pending edits. Folio asks before overwriting a file that changed on disk.
+[Release notes](https://github.com/T8RIN/FolioMD/releases/latest) · [All versions](https://github.com/T8RIN/FolioMD/releases)
 
-<img src="./artwork/source.png" width="960" alt="The same photography notes in source mode, with the table and Kotlin code ready to edit">
+</div>
 
-## Shortcuts
+# 💻 Installation Instructions
+
+1. Open [FolioMD.dmg](https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg) and drag **Folio MD** into **Applications**.
+2. To open Markdown files in Folio by default, select a `.md` file in Finder and press **⌘I**.
+3. Under **Open with**, choose **Folio MD** and click **Change All**.
+
+> [!NOTE]
+> The app is ad-hoc signed and has not been notarized by Apple. macOS may block the first launch.
+
+<details>
+<summary>Build from source</summary>
+
+With Xcode 26 or newer, Node.js and npm installed, run
+
+```sh
+git clone https://github.com/T8RIN/FolioMD.git
+cd FolioMD
+npm ci
+./build.sh --dmg
+```
+
+The app and DMG appear in `build/` for your Mac’s architecture.
+
+</details>
+
+# ✨ Features
+
+- Open multiple Markdown files in one window
+- Switch between the rendered page and editable UTF-8 source without saving
+- Keep your place in each document while switching files
+- Search in both modes and copy code blocks with one click
+- Check for external changes before overwriting a file
+
+<details>
+<summary>Supported Markdown features</summary>
+
+- [x] Tables and task lists
+- [x] Footnotes and heading links
+- [x] GitHub-style alerts
+- [x] Fenced code blocks with syntax highlighting
+- [x] Inline and display math
+- [x] Collapsible sections
+- [x] Images from the document folder and HTTPS URLs
+
+</details>
+
+# 🌟 UI tweaks
+
+- Drag documents up or down to reorder them.
+- Drag the divider to resize the sidebar. Folio remembers its width.
+- Hide the sidebar with **⌃⌘S**. It disappears automatically when only one file remains.
+- Zoom in or out in either mode. Light and dark themes follow macOS.
+
+<details>
+<summary>Keyboard shortcuts</summary>
 
 | Shortcut | Action |
 | --- | --- |
@@ -78,45 +113,23 @@ Press **⌘E** to edit the UTF-8 source. Switch back to see the result before sa
 | ⌘S / ⇧⌘S | Save / save as |
 | ⌘W | Close the current document |
 
-## Languages
-
-Folio follows your preferred language in macOS. To pick a different language just for Folio, open **System Settings → General → Language & Region → Applications**.
-
-<details>
-<summary><b>See all 39 localizations</b></summary>
-
-العربية · Беларуская · বাংলা · Català · Čeština · Dansk · Deutsch · English · Español · Eesti · فارسی · Suomi · Filipino · Français · हिन्दी · Magyar · Bahasa Indonesia · Italiano · עברית · 日本語 · Қазақша · 한국어 · Lietuvių · Nederlands · Polski · Português (Brasil) · Română · Русский · Slovenčina · Српски · Svenska · தமிழ் · తెలుగు · ไทย · Türkçe · Українська · Tiếng Việt · 简体中文 · 繁體中文
-
 </details>
 
-Found a translation that sounds off? [Edit the strings](./Localizations) or [open an issue](https://github.com/T8RIN/FolioMD/issues/new) with the language and your suggested wording.
+# 📚 Tech stack & Open-source libraries
 
-## Install
+- **Swift · AppKit · WebKit** for the desktop interface, source editor and preview
+- [markdown-it](https://github.com/markdown-it/markdown-it) for Markdown parsing, with [footnotes](https://github.com/markdown-it/markdown-it-footnote) and [task lists](https://github.com/revin/markdown-it-task-lists)
+- [highlight.js](https://highlightjs.org/) for syntax highlighting
+- [KaTeX](https://katex.org/) for math typesetting
+- [DOMPurify](https://github.com/cure53/DOMPurify) for HTML sanitization
 
-[Download FolioMD.dmg](https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg), open it and drag **Folio MD** into **Applications**. The release is ad-hoc signed and has not been notarized by Apple. macOS may block the first launch.
+Third-party notices are bundled in `Contents/Resources/Notices.txt`.
 
-To use Folio by default, select a Markdown file in Finder and choose **Get Info → Open with → Folio MD → Change All**.
+# ❤️ Find this repository useful?
 
-## Build
+[Give Folio MD a star](https://github.com/T8RIN/FolioMD/stargazers) ⭐ and [follow me](https://github.com/T8RIN) for my next creations!
 
-Use Xcode 26 or newer with Icon Composer, Node.js and npm. The build targets the architecture of your Mac.
-
-```sh
-npm ci
-./build.sh --dmg
-```
-
-The app and disk image appear in `build/`. Open `Folio.icon` in Icon Composer to edit the layered app icon.
-
-## Contributing
-
-[Report a bug](https://github.com/T8RIN/FolioMD/issues/new) · [Browse the source](./src) · [See what changed](https://github.com/T8RIN/FolioMD/releases)
-
-For rendering issues, include a short Markdown sample and your macOS version so the problem is easy to reproduce.
-
-## Credits
-
-Built with [markdown-it](https://github.com/markdown-it/markdown-it), [highlight.js](https://highlightjs.org/), [KaTeX](https://katex.org/) and [DOMPurify](https://github.com/cure53/DOMPurify). Third-party notices are bundled in `Contents/Resources/Notices.txt`.
+If a document renders incorrectly, [open an issue](https://github.com/T8RIN/FolioMD/issues/new) with a short Markdown sample and your macOS version.
 
 # ⚖️ License
 
