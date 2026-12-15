@@ -21,7 +21,15 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   var sidebarHidden = false
   var sidebarWidth: CGFloat = max(
     150, min(400, UserDefaults.standard.object(forKey: "sidebarWidth") as? CGFloat ?? 230))
-  let sidebar = NSScrollView()
+  let sidebar = NSView()
+  let files = NSScrollView()
+  let contents = ContentsList()
+  let splitter = SidebarDivider()
+  var contentsHeight: NSLayoutConstraint!
+  var filesCollapsed: NSLayoutConstraint!
+  var filesMinimum: NSLayoutConstraint!
+  var contentsVisible = UserDefaults.standard.bool(forKey: "contentsVisible")
+  var pendingOutline: DispatchWorkItem?
   let editor = NSTextView.scrollableTextView()
   var text: NSTextView { editor.documentView as! NSTextView }
   let mode = NSSegmentedControl(
@@ -66,10 +74,11 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     list.dataSource = self
     list.delegate = self
     list.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
-    sidebar.documentView = list
-    sidebar.hasVerticalScroller = true
-    sidebar.autohidesScrollers = true
+    files.documentView = list
+    files.hasVerticalScroller = true
+    files.autohidesScrollers = true
     list.sizeLastColumnToFit()
+    configureSidebar()
     text.isRichText = false
     text.allowsUndo = true
     text.isAutomaticQuoteSubstitutionEnabled = false
@@ -108,8 +117,9 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       systemSymbolName: "list.bullet.indent", accessibilityDescription: nil)
     contentsButton.bezelStyle = .rounded
     contentsButton.target = self
-    contentsButton.action = #selector(showContents)
-    contentsButton.toolTip = tr("Table of Contents") + "  ⇧⌘O"
+    contentsButton.action = #selector(toggleContents)
+    contentsButton.setButtonType(.toggle)
+    contentsButton.toolTip = tr("Table of Contents")
     let bar = NSStackView(views: [
       sidebarButton, open, title, NSView(), status, contentsButton, mode, saveButton,
     ])
@@ -198,6 +208,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       old.offset = editor.contentView.bounds.origin
       text.breakUndoCoalescing()
     }
+    contents.clear()
     doc = d
     selecting = true
     updateSidebar()
@@ -216,6 +227,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       text.setSelectedRange(d.cursor)
       text.scroll(d.offset)
       window.makeFirstResponder(text)
+      refreshContents()
     } else {
       images.directory = d.url?.deletingLastPathComponent()
       render()
@@ -232,12 +244,13 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
       in: .page
     ) { result in
       if case .failure(let error) = result { app.presentError(error) }
+      if self.doc === d && !d.editing { self.refreshContents() }
     }
   }
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     ready = true
-    render()
+    if doc?.editing == true { refreshContents() } else { render() }
   }
 
   func webView(
@@ -281,6 +294,12 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     guard let d = doc else { return }
     let changed = d.dirty
     d.source = text.string
+    if contentsVisible {
+      pendingOutline?.cancel()
+      let task = DispatchWorkItem { [weak self] in self?.refreshContents() }
+      pendingOutline = task
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: task)
+    }
     update()
     if changed != d.dirty && list.selectedRow >= 0 {
       list.reloadData(

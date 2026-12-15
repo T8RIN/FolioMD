@@ -2,23 +2,32 @@ import Cocoa
 
 final class SidebarDivider: NSView {
   var resize: ((CGFloat) -> Void)?
+  var horizontal = false
   private var start: CGFloat = 0
 
   override func resetCursorRects() {
-    addCursorRect(bounds, cursor: .resizeLeftRight)
+    addCursorRect(bounds, cursor: horizontal ? .resizeUpDown : .resizeLeftRight)
   }
 
   override func draw(_ dirtyRect: NSRect) {
     NSColor.separatorColor.setFill()
-    NSRect(x: bounds.midX, y: 0, width: 1, height: bounds.height).fill()
+    if horizontal {
+      NSRect(x: 0, y: bounds.midY, width: bounds.width, height: 1).fill()
+    } else {
+      NSRect(x: bounds.midX, y: 0, width: 1, height: bounds.height).fill()
+    }
   }
 
   override func mouseDown(with event: NSEvent) {
-    start = event.locationInWindow.x - frame.midX
+    start =
+      horizontal
+      ? convert(event.locationInWindow, from: nil).y - bounds.midY
+      : convert(event.locationInWindow, from: nil).x - bounds.midX
   }
 
   override func mouseDragged(with event: NSEvent) {
-    resize?(event.locationInWindow.x - start)
+    let point = superview!.convert(event.locationInWindow, from: nil)
+    resize?((horizontal ? point.y : point.x) - start)
   }
 }
 
@@ -53,15 +62,65 @@ final class FileList: NSTableView {
 }
 
 extension Folio {
+  func configureSidebar() {
+    for view in [files, contents, splitter] {
+      view.translatesAutoresizingMaskIntoConstraints = false
+      sidebar.addSubview(view)
+      view.leftAnchor.constraint(equalTo: sidebar.leftAnchor).isActive = true
+      view.rightAnchor.constraint(equalTo: sidebar.rightAnchor).isActive = true
+    }
+    contentsHeight = contents.heightAnchor.constraint(equalToConstant: 0)
+    contentsHeight.priority = .defaultHigh
+    filesCollapsed = files.heightAnchor.constraint(equalToConstant: 0)
+    filesMinimum = files.heightAnchor.constraint(greaterThanOrEqualToConstant: 90)
+    filesMinimum.priority = .init(999)
+    NSLayoutConstraint.activate([
+      files.topAnchor.constraint(equalTo: sidebar.topAnchor),
+      files.bottomAnchor.constraint(equalTo: contents.topAnchor),
+      contents.bottomAnchor.constraint(equalTo: sidebar.bottomAnchor),
+      contentsHeight, filesMinimum,
+      splitter.centerYAnchor.constraint(equalTo: contents.topAnchor),
+      splitter.heightAnchor.constraint(equalToConstant: 9),
+    ])
+    splitter.horizontal = true
+    splitter.resize = { [weak self] value in
+      guard let self else { return }
+      let height = max(100, min(value, self.sidebar.bounds.height - 90))
+      self.contentsHeight.constant = height
+      UserDefaults.standard.set(height, forKey: "contentsHeight")
+    }
+    contents.onJump = { [weak self] target in self?.jump(target) }
+  }
+
+  @objc func toggleContents() {
+    contentsVisible = !contentsVisible || sidebarHidden
+    sidebarHidden = false
+    UserDefaults.standard.set(contentsVisible, forKey: "contentsVisible")
+    updateSidebar()
+    refreshContents()
+  }
+
   @objc func toggleSidebar() {
-    guard docs.count > 1 else { return }
+    guard docs.count > 1 || contentsVisible else { return }
     sidebarHidden.toggle()
     updateSidebar()
+    if !sidebarHidden { refreshContents() }
   }
 
   func updateSidebar() {
-    let hidden = docs.count < 2 || sidebarHidden
-    sidebarButton.isEnabled = docs.count > 1
+    let single = docs.count < 2
+    let hidden = (single && !contentsVisible) || sidebarHidden
+    sidebarButton.isEnabled = !single || contentsVisible
+    contentsButton.state = contentsVisible && !hidden ? .on : .off
+    files.isHidden = single
+    contents.isHidden = !contentsVisible
+    splitter.isHidden = single || !contentsVisible
+    contentsHeight.isActive = !single || !contentsVisible
+    filesMinimum.isActive = !single
+    filesCollapsed.isActive = single && contentsVisible
+    let preferred = UserDefaults.standard.object(forKey: "contentsHeight") as? CGFloat ?? 310
+    contentsHeight.constant =
+      contentsVisible ? preferred : 0
     sidebar.isHidden = hidden
     divider.isHidden = hidden
     width.constant = hidden ? 0 : sidebarWidth

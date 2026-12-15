@@ -41,7 +41,7 @@ Folio MD is a Markdown reader and editor for macOS. Open several notes in one wi
 
 **macOS 13+ · Apple Silicon**
 
-<a href="https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg"><img src="./artwork/github.svg" height="60" alt="Download FolioMD.dmg from GitHub"></a>
+<a href="https://github.com/T8RIN/FolioMD/releases/latest/download/FolioMD.dmg"><img src="./artwork/github-blue.svg" height="60" alt="Download FolioMD.dmg from GitHub"></a>
 
 [Release notes](https://github.com/T8RIN/FolioMD/releases/latest) · [All versions](https://github.com/T8RIN/FolioMD/releases)
 
@@ -98,7 +98,8 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 
 - Drag documents up or down to reorder them.
 - Drag the divider to resize the sidebar. Folio remembers its width.
-- Hide the sidebar with **⌃⌘S**. It disappears automatically when only one file remains.
+- Click the list button next to Reading to keep the table of contents below your files. Drag the horizontal divider to change its height.
+- With one document open, the outline gets the whole sidebar. Press **⌃⌘S** to hide or restore it.
 - Pinch on the trackpad or hold **⌘** and scroll over the document to zoom in either mode.
 
 <details>
