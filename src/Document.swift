@@ -12,7 +12,7 @@ final class Document {
   var cursor = NSRange(location: 0, length: 0)
   var offset = NSPoint.zero
   let undo = UndoManager()
-  var title: String { url?.lastPathComponent ?? "Untitled.md" }
+  var title: String { url?.lastPathComponent ?? (tr("Untitled") + ".md") }
   var dirty: Bool { saved != source }
 
   init(_ url: URL? = nil) throws {

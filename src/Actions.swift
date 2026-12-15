@@ -14,39 +14,46 @@ extension Folio {
     }
     let appMenu = menu("Folio MD")
     appMenu.addItem(
-      withTitle: "О Folio MD", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
+      withTitle: tr("About Folio MD"),
+      action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
       keyEquivalent: "")
     appMenu.addItem(
-      withTitle: "Скрыть Folio MD", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+      withTitle: tr("Hide Folio MD"), action: #selector(NSApplication.hide(_:)),
+      keyEquivalent: "h")
     appMenu.addItem(
-      withTitle: "Завершить Folio MD", action: #selector(NSApplication.terminate(_:)),
+      withTitle: tr("Quit Folio MD"), action: #selector(NSApplication.terminate(_:)),
       keyEquivalent: "q")
-    let file = menu("Файл")
-    file.addItem(withTitle: "Новый", action: #selector(newFile), keyEquivalent: "n")
-    file.addItem(withTitle: "Открыть…", action: #selector(openFiles), keyEquivalent: "o")
-    file.addItem(withTitle: "Сохранить", action: #selector(save), keyEquivalent: "s")
-    file.addItem(withTitle: "Сохранить как…", action: #selector(saveAs), keyEquivalent: "S")
-    file.addItem(withTitle: "Закрыть файл", action: #selector(closeFile), keyEquivalent: "w")
-    let edit = menu("Правка")
+    let file = menu(tr("File"))
+    file.addItem(withTitle: tr("New"), action: #selector(newFile), keyEquivalent: "n")
+    file.addItem(withTitle: tr("Open") + "…", action: #selector(openFiles), keyEquivalent: "o")
+    file.addItem(withTitle: tr("Save"), action: #selector(save), keyEquivalent: "s")
+    file.addItem(withTitle: tr("Save As") + "…", action: #selector(saveAs), keyEquivalent: "S")
+    file.addItem(withTitle: tr("Close File"), action: #selector(closeFile), keyEquivalent: "w")
+    let edit = menu(tr("Edit"))
     for (name, action, key) in [
-      ("Отменить", "undo:", "z"), ("Повторить", "redo:", "Z"), ("Вырезать", "cut:", "x"),
-      ("Копировать", "copy:", "c"), ("Вставить", "paste:", "v"),
-      ("Выделить всё", "selectAll:", "a"),
+      (tr("Undo"), "undo:", "z"), (tr("Redo"), "redo:", "Z"), (tr("Cut"), "cut:", "x"),
+      (tr("Copy"), "copy:", "c"), (tr("Paste"), "paste:", "v"),
+      (tr("Select All"), "selectAll:", "a"),
     ] {
       edit.addItem(withTitle: name, action: Selector(action), keyEquivalent: key)
     }
-    edit.addItem(withTitle: "Найти…", action: #selector(find), keyEquivalent: "f")
-    edit.addItem(withTitle: "Найти далее", action: #selector(findNext), keyEquivalent: "g")
-    let view = menu("Вид")
-    view.addItem(withTitle: "Чтение / Исходник", action: #selector(switchMode), keyEquivalent: "e")
+    edit.addItem(withTitle: tr("Find") + "…", action: #selector(find), keyEquivalent: "f")
+    edit.addItem(withTitle: tr("Find Next"), action: #selector(findNext), keyEquivalent: "g")
+    let view = menu(tr("View"))
+    view.addItem(
+      withTitle: tr("Toggle Sidebar"), action: #selector(toggleSidebar), keyEquivalent: "s"
+    ).keyEquivalentModifierMask = [.command, .control]
+    view.addItem(
+      withTitle: tr("Reading") + " / " + tr("Source code"), action: #selector(switchMode),
+      keyEquivalent: "e")
     for (name, key, tag) in [
-      ("Увеличить", "=", 1), ("Уменьшить", "-", -1), ("Сбросить масштаб", "0", 0),
+      (tr("Zoom In"), "=", 1), (tr("Zoom Out"), "-", -1), (tr("Actual Size"), "0", 0),
     ] {
       view.addItem(withTitle: name, action: #selector(scale(_:)), keyEquivalent: key).tag = tag
     }
     for i in 1...9 {
       view.addItem(
-        withTitle: "Файл \(i)", action: #selector(selectFile(_:)), keyEquivalent: String(i)
+        withTitle: tr("File") + " \(i)", action: #selector(selectFile(_:)), keyEquivalent: String(i)
       ).tag = i - 1
     }
     app.mainMenu = main
@@ -70,12 +77,12 @@ extension Folio {
       return
     }
     let alert = NSAlert()
-    alert.messageText = "Найти в документе"
+    alert.messageText = tr("Find in Document")
     let field = NSSearchField(frame: NSRect(x: 0, y: 0, width: 310, height: 26))
     field.stringValue = NSPasteboard(name: .find).string(forType: .string) ?? ""
     alert.accessoryView = field
-    alert.addButton(withTitle: "Найти")
-    alert.addButton(withTitle: "Отмена")
+    alert.addButton(withTitle: tr("Find"))
+    alert.addButton(withTitle: tr("Cancel"))
     alert.window.initialFirstResponder = field
     if alert.runModal() == .alertFirstButtonReturn {
       NSPasteboard(name: .find).clearContents()
@@ -136,17 +143,17 @@ extension Folio {
     guard let target else { return false }
     if docs.contains(where: { $0 !== d && $0.url == target }) {
       let alert = NSAlert()
-      alert.messageText = "Этот файл уже открыт. Выбери другое имя."
+      alert.messageText = tr("This file is already open. Choose another name.")
       alert.runModal()
       return false
     }
     if target == d.url && (try? Data(contentsOf: target)) != d.original {
       let alert = NSAlert()
-      alert.messageText = "Файл изменён на диске или удалён"
+      alert.messageText = tr("The file has been modified on disk or deleted.")
       alert.informativeText = d.title
-      alert.addButton(withTitle: "Отмена")
-      alert.addButton(withTitle: "Сохранить как…")
-      alert.addButton(withTitle: "Перезаписать")
+      alert.addButton(withTitle: tr("Cancel"))
+      alert.addButton(withTitle: tr("Save As") + "…")
+      alert.addButton(withTitle: tr("Overwrite"))
       switch alert.runModal() {
       case .alertSecondButtonReturn: return store(d, asCopy: true)
       case .alertThirdButtonReturn: break
@@ -172,10 +179,11 @@ extension Folio {
     if !d.dirty { return true }
     if doc !== d { show(d) }
     let alert = NSAlert()
-    alert.messageText = "Сохранить изменения в «\(d.title)»?"
-    alert.addButton(withTitle: "Сохранить")
-    alert.addButton(withTitle: "Отмена").keyEquivalent = "\u{1b}"
-    alert.addButton(withTitle: "Не сохранять")
+    alert.messageText = tr("Save changes to this file?")
+    alert.informativeText = d.title
+    alert.addButton(withTitle: tr("Save"))
+    alert.addButton(withTitle: tr("Cancel")).keyEquivalent = "\u{1b}"
+    alert.addButton(withTitle: tr("Don’t Save"))
     switch alert.runModal() {
     case .alertFirstButtonReturn: return store(d)
     case .alertThirdButtonReturn: return true

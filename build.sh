@@ -6,6 +6,7 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/Folio MD.app"
 resources="$app/Contents/Resources"
 mkdir -p build "$app/Contents/MacOS" "$resources/fonts"
+cp -R Localizations/*.lproj "$resources/"
 cp Info.plist "$app/Contents/"
 cp src/index.html src/reader.css node_modules/katex/dist/katex.min.css "$resources/"
 cp node_modules/katex/dist/fonts/*.woff2 "$resources/fonts/"

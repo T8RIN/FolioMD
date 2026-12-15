@@ -15,12 +15,17 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     contentRect: NSRect(x: 0, y: 0, width: 1100, height: 760),
     styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
     backing: .buffered, defer: false)
-  let list = NSTableView()
+  let list = FileList()
+  let divider = SidebarDivider()
+  let sidebarButton = NSButton()
+  var sidebarHidden = false
+  var sidebarWidth: CGFloat = max(
+    150, min(400, UserDefaults.standard.object(forKey: "sidebarWidth") as? CGFloat ?? 230))
   let sidebar = NSScrollView()
   let editor = NSTextView.scrollableTextView()
   var text: NSTextView { editor.documentView as! NSTextView }
   let mode = NSSegmentedControl(
-    labels: ["Чтение", "Исходник"], trackingMode: .selectOne, target: nil, action: nil)
+    labels: [tr("Reading"), tr("Source code")], trackingMode: .selectOne, target: nil, action: nil)
   let saveButton = NSButton()
   let status = NSTextField(labelWithString: "")
   let title = NSTextField(labelWithString: "")
@@ -53,6 +58,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     web.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
     let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("File"))
     list.addTableColumn(column)
+    list.reorder = { [weak self] from, to in self?.moveFile(from: from, to: to) }
     list.headerView = nil
     list.rowHeight = 36
     list.style = .sourceList
@@ -81,43 +87,58 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     status.textColor = .secondaryLabelColor
     mode.target = self
     mode.action = #selector(switchMode)
-    mode.toolTip = "Переключить режим  ⌘E"
+    mode.toolTip = tr("Reading") + " / " + tr("Source code") + "  ⌘E"
     let open = NSButton(
       image: NSImage(systemSymbolName: "folder.badge.plus", accessibilityDescription: nil)!,
       target: self, action: #selector(openFiles))
-    open.toolTip = "Открыть  ⌘O"
+    open.toolTip = tr("Open") + "  ⌘O"
     saveButton.image = NSImage(
       systemSymbolName: "square.and.arrow.down", accessibilityDescription: nil)
     saveButton.bezelStyle = .rounded
     saveButton.target = self
     saveButton.action = #selector(save)
-    saveButton.toolTip = "Сохранить  ⌘S"
-    let bar = NSStackView(views: [open, title, NSView(), status, mode, saveButton])
+    saveButton.toolTip = tr("Save") + "  ⌘S"
+    sidebarButton.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: nil)
+    sidebarButton.bezelStyle = .rounded
+    sidebarButton.target = self
+    sidebarButton.action = #selector(toggleSidebar)
+    sidebarButton.toolTip = tr("Toggle Sidebar") + "  ⌃⌘S"
+    let bar = NSStackView(views: [sidebarButton, open, title, NSView(), status, mode, saveButton])
     bar.spacing = 12
     let root = window.contentView!
     let line = NSBox()
     line.boxType = .separator
-    for v in [bar, line, sidebar, editor, web!] {
+    for v in [bar, line, sidebar, editor, web!, divider] {
       v.translatesAutoresizingMaskIntoConstraints = false
       root.addSubview(v)
     }
+    divider.resize = { [weak self] value in
+      guard let self else { return }
+      self.sidebarWidth = min(400, max(150, value))
+      UserDefaults.standard.set(self.sidebarWidth, forKey: "sidebarWidth")
+      self.updateSidebar()
+    }
     width = sidebar.widthAnchor.constraint(equalToConstant: 0)
     NSLayoutConstraint.activate([
-      bar.leadingAnchor.constraint(equalTo: root.leadingAnchor, constant: 91),
-      bar.trailingAnchor.constraint(equalTo: root.trailingAnchor, constant: -14),
+      bar.leftAnchor.constraint(equalTo: root.leftAnchor, constant: 91),
+      bar.rightAnchor.constraint(equalTo: root.rightAnchor, constant: -14),
       bar.topAnchor.constraint(equalTo: root.topAnchor),
       bar.heightAnchor.constraint(equalToConstant: 50),
       line.topAnchor.constraint(equalTo: bar.bottomAnchor),
       line.leadingAnchor.constraint(equalTo: root.leadingAnchor),
       line.trailingAnchor.constraint(equalTo: root.trailingAnchor),
-      sidebar.leadingAnchor.constraint(equalTo: root.leadingAnchor),
+      divider.centerXAnchor.constraint(equalTo: sidebar.rightAnchor),
+      divider.widthAnchor.constraint(equalToConstant: 9),
+      divider.topAnchor.constraint(equalTo: sidebar.topAnchor),
+      divider.bottomAnchor.constraint(equalTo: sidebar.bottomAnchor),
+      sidebar.leftAnchor.constraint(equalTo: root.leftAnchor),
       sidebar.topAnchor.constraint(equalTo: line.bottomAnchor),
       sidebar.bottomAnchor.constraint(equalTo: root.bottomAnchor), width,
     ])
     for v in [editor, web!] {
       NSLayoutConstraint.activate([
-        v.leadingAnchor.constraint(equalTo: sidebar.trailingAnchor),
-        v.trailingAnchor.constraint(equalTo: root.trailingAnchor),
+        v.leftAnchor.constraint(equalTo: sidebar.rightAnchor),
+        v.rightAnchor.constraint(equalTo: root.rightAnchor),
         v.topAnchor.constraint(equalTo: line.bottomAnchor),
         v.bottomAnchor.constraint(equalTo: root.bottomAnchor),
       ])
@@ -164,8 +185,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     }
     doc = d
     selecting = true
-    width.constant = docs.count > 1 ? 230 : 0
-    sidebar.isHidden = docs.count < 2
+    updateSidebar()
     list.reloadData()
     if let i = docs.firstIndex(where: { $0 === d }) {
       list.selectRowIndexes(IndexSet(integer: i), byExtendingSelection: false)
@@ -192,7 +212,8 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   func render() {
     guard ready, let d = doc, !d.editing else { return }
     web.callAsyncJavaScript(
-      "return window.render(source,id)", arguments: ["source": d.source, "id": d.id], in: nil,
+      "return window.render(source,id,labels)",
+      arguments: ["source": d.source, "id": d.id, "labels": [tr("Copy"), tr("Copied")]], in: nil,
       in: .page
     ) { result in
       if case .failure(let error) = result { app.presentError(error) }
@@ -238,7 +259,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     title.toolTip = d.url?.path
     saveButton.isEnabled = d.dirty || d.url == nil
     let count = d.source.split(whereSeparator: { $0.isWhitespace }).count
-    status.stringValue = "Слов · \(count)"
+    status.stringValue = tr("Words") + " · \(count)"
   }
 
   func textDidChange(_ notification: Notification) {
@@ -272,4 +293,8 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     stack.edgeInsets = NSEdgeInsets(top: 0, left: 6, bottom: 0, right: 5)
     return stack
   }
+}
+
+func tr(_ key: String) -> String {
+  NSLocalizedString(key, comment: "")
 }

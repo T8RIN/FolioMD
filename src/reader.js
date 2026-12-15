@@ -15,7 +15,7 @@ const article=document.querySelector('article')
 const send=(name,value)=>window.webkit.messageHandlers[name].postMessage(value)
 let active='', positions=new Map()
 const slug=t=>t.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}_\s-]/gu,'').replace(/\s/g,'-')
-window.render=(source,id)=>{
+window.render=(source,id,labels)=>{
   if(active) positions.set(active,scrollY)
   active=id
   const html=md.render(source)
@@ -42,7 +42,7 @@ window.render=(source,id)=>{
   article.querySelectorAll('pre > code').forEach(c=>{
     const bar=document.createElement('div'), b=document.createElement('button')
     bar.className='bar';bar.textContent=c.className.replace(/^language-/,'')||'code'
-    b.textContent='Копировать'; b.onclick=()=>{send('copyCode',c.textContent);b.textContent='Скопировано';setTimeout(()=>b.textContent='Копировать',1300)}
+    b.textContent=labels[0]; b.onclick=()=>{send('copyCode',c.textContent);b.textContent=labels[1];setTimeout(()=>b.textContent=labels[0],1300)}
     bar.append(b);c.before(bar)
   })
   article.querySelectorAll('blockquote > p:first-child').forEach(p=>{
