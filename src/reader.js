@@ -1,3 +1,4 @@
+import {imageRanges} from './export'
 import MarkdownIt from 'markdown-it'
 import footnote from 'markdown-it-footnote'
 import mark from 'markdown-it-mark'
@@ -11,6 +12,10 @@ const md = new MarkdownIt({html:true,linkify:true,highlight(code,lang){
     return hl.highlight(code,{language:lang,ignoreIllegals:true}).value
   return ''
 }}).use(footnote).use(mark).use(tasks).use(math,{trust:false,throwOnError:false,maxSize:30})
+
+const validateLink = md.validateLink
+md.validateLink = url => validateLink(url) || /^data:image\/(svg\+xml|avif|bmp|tiff|heic);base64,/i.test(url)
+window.imageRanges = source => imageRanges(source, md.utils.unescapeAll)
 
 const article=document.querySelector('article')
 const send=(name,value)=>window.webkit.messageHandlers[name].postMessage(value)

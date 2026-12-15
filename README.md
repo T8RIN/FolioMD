@@ -91,6 +91,7 @@ The app and DMG appear in `build/` for your Mac’s architecture.
   - Headings, lists and quotes from the floating toolbar
   - Live preview as you type, before you save
   - A warning if another app has changed the file on disk
+  - Choose **File → Export with Embedded Images** to share a single Markdown copy. Images in the document folder and its subfolders are embedded as Base64. Web links stay online.
 - **Navigation**
   - Switch between open notes without losing your place
   - Jump to a heading with **⇧⌘O** or pin the outline below your files

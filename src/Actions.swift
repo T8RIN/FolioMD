@@ -28,6 +28,9 @@ extension Folio {
     file.addItem(withTitle: tr("Open") + "…", action: #selector(openFiles), keyEquivalent: "o")
     file.addItem(withTitle: tr("Save"), action: #selector(save), keyEquivalent: "s")
     file.addItem(withTitle: tr("Save As") + "…", action: #selector(saveAs), keyEquivalent: "S")
+    file.addItem(
+      withTitle: tr("Export with Embedded Images") + "…", action: #selector(exportMarkdown),
+      keyEquivalent: "")
     file.addItem(withTitle: tr("Close File"), action: #selector(closeFile), keyEquivalent: "w")
     let edit = menu(tr("Edit"))
     for (name, action, key) in [

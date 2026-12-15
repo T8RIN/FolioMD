@@ -13,7 +13,7 @@ cp node_modules/katex/dist/fonts/*.woff2 "$resources/fonts/"
 cp node_modules/highlight.js/styles/github.min.css "$resources/light.css"
 cp node_modules/highlight.js/styles/github-dark.min.css "$resources/dark.css"
 node_modules/.bin/esbuild src/reader.js --bundle --minify --outfile="$resources/reader.js"
-for license in node_modules/*/LICENSE* node_modules/@vscode/*/LICENSE; do
+for license in node_modules/*/LICENSE* node_modules/@vscode/*/LICENSE node_modules/@lezer/*/LICENSE; do
     echo "$license"
     cat "$license"
     echo
