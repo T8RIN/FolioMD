@@ -19,7 +19,7 @@ jobs:
       - run: npm ci
       - run: ./build.sh --dmg
       - run: |
-          lipo -verify_arch arm64 "build/Folio MD.app/Contents/MacOS/FolioMD"
+          lipo "build/Folio MD.app/Contents/MacOS/FolioMD" -verify_arch arm64
           hdiutil verify build/FolioMD.dmg
           shasum -a 256 build/FolioMD.dmg
       - uses: actions/upload-artifact@v6
