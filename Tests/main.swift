@@ -17,6 +17,8 @@ for name in [
   try Data().write(to: root.appendingPathComponent(name))
 }
 try fm.createSymbolicLink(at: nested.appendingPathComponent("loop"), withDestinationURL: root)
+let withoutSlash = URL(fileURLWithPath: root.path, isDirectory: false)
+precondition(withoutSlash.folioFileURL.hasDirectoryPath)
 let folder = FolderItem(root)
 try folder.refresh()
 let children = folder.children!
@@ -29,6 +31,11 @@ try children[0].refresh()
 precondition(children[0].children?.count == 1)
 
 #if canImport(Cocoa)
+  let pasteboard = NSPasteboard.withUniqueName()
+  defer { pasteboard.releaseGlobally() }
+  pasteboard.writeObjects([withoutSlash as NSURL, root.appendingPathComponent("icon.png") as NSURL])
+  let dropped = FileDropView.urls(from: pasteboard)
+  precondition(dropped.count == 1 && dropped[0].hasDirectoryPath)
   let browser = FolderBrowser(frame: NSRect(x: 0, y: 0, width: 240, height: 480))
   let tree = browser.documentView as! NSOutlineView
   try browser.add(root)
@@ -40,7 +47,9 @@ precondition(children[0].children?.count == 1)
   browser.onOpen = { opened = $0 }
   tree.selectRowIndexes(IndexSet(integer: 2), byExtendingSelection: false)
   tree.sendAction(tree.action, to: tree.target)
-  precondition(opened == nested.appendingPathComponent("2.MD"))
+  let expected = nested.appendingPathComponent("2.MD")
+  precondition(opened?.resolvingSymlinksInPath().path == expected.resolvingSymlinksInPath().path,
+    "Expected \(expected), got \(String(describing: opened)), selected row \(tree.selectedRow)")
   let row = tree.view(atColumn: 0, row: 0, makeIfNecessary: true) as! NSStackView
   let close = row.arrangedSubviews.last as! NSButton
   close.performClick(nil)

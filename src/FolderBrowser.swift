@@ -48,7 +48,7 @@ final class FolderBrowser: NSScrollView, NSOutlineViewDataSource, NSOutlineViewD
   }
 
   @objc private func openItem() {
-    let row = tree.clickedRow >= 0 ? tree.clickedRow : tree.selectedRow
+    let row = tree.selectedRow
     guard row >= 0, let item = tree.item(atRow: row) as? FolderItem else { return }
     if !item.isFolder {
       onOpen?(item.url)

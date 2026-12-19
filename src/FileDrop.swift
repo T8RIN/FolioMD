@@ -3,21 +3,21 @@ import Cocoa
 final class FileDropView: NSView {
   var onDrop: (([URL]) -> Void)?
 
-  private func urls(_ sender: NSDraggingInfo) -> [URL] {
+  static func urls(from pasteboard: NSPasteboard) -> [URL] {
     let items =
-      sender.draggingPasteboard.readObjects(
+      pasteboard.readObjects(
         forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
-    return items.filter {
+    return items.map { $0.folioFileURL }.filter {
       $0.hasDirectoryPath || FolderItem.extensions.contains($0.pathExtension.lowercased())
     }
   }
 
   override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
-    urls(sender).isEmpty ? [] : .copy
+    Self.urls(from: sender.draggingPasteboard).isEmpty ? [] : .copy
   }
 
   override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
-    let files = urls(sender)
+    let files = Self.urls(from: sender.draggingPasteboard)
     guard !files.isEmpty else { return false }
     onDrop?(files)
     return true

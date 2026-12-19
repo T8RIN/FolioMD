@@ -14,7 +14,7 @@ jobs:
           node-version: 22
       - name: Test folder navigation
         run: |
-          swiftc -swift-version 5 src/Folder.swift src/FolderBrowser.swift Tests/main.swift -o "$RUNNER_TEMP/test-folders"
+          swiftc -swift-version 5 src/Folder.swift src/FolderBrowser.swift src/FileDrop.swift Tests/main.swift -o "$RUNNER_TEMP/test-folders"
           "$RUNNER_TEMP/test-folders"
       - run: npm ci
       - run: ./build.sh --dmg

@@ -272,7 +272,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
 
   func load(_ urls: [URL]) {
     var first: Document?
-    for url in urls.map({ $0.standardizedFileURL }) where url.isFileURL {
+    for url in urls.map({ $0.folioFileURL }) where url.isFileURL {
       do {
         if url.hasDirectoryPath {
           try browser.add(url)

@@ -1,5 +1,15 @@
 import Foundation
 
+extension URL {
+  // Finder can supply a directory URL without a trailing slash.
+  var folioFileURL: URL {
+    guard isFileURL, !hasDirectoryPath,
+      (try? resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+    else { return standardizedFileURL }
+    return URL(fileURLWithPath: path, isDirectory: true).standardizedFileURL
+  }
+}
+
 final class FolderItem: NSObject {
   static let extensions = ["md", "markdown", "mdown", "txt"]
   let url: URL
