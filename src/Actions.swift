@@ -148,7 +148,8 @@ extension Folio {
   @objc func openFiles() {
     let panel = NSOpenPanel()
     panel.allowsMultipleSelection = true
-    panel.allowedContentTypes = ["md", "markdown", "mdown", "txt"].compactMap {
+    panel.canChooseDirectories = true
+    panel.allowedContentTypes = FolderItem.extensions.compactMap {
       UTType(filenameExtension: $0)
     }
     if panel.runModal() == .OK { load(panel.urls) }
@@ -247,7 +248,12 @@ extension Folio {
   private func closeDocument(_ d: Document) {
     guard let index = docs.firstIndex(where: { $0 === d }), let current = doc else { return }
     if docs.count == 1 {
-      app.terminate(nil)
+      if browser.isEmpty {
+        app.terminate(nil)
+      } else if canClose(d) {
+        docs.remove(at: index)
+        newFile()
+      }
       return
     }
     guard canClose(d) else { return }

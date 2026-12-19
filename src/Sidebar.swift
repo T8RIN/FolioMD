@@ -91,20 +91,35 @@ final class FileList: NSTableView {
 
 extension Folio {
   func configureSidebar() {
-    for view in [files, contents, splitter] {
+    for view in [fileArea, contents, splitter] {
       view.translatesAutoresizingMaskIntoConstraints = false
       sidebar.addSubview(view)
       view.leftAnchor.constraint(equalTo: sidebar.leftAnchor).isActive = true
       view.rightAnchor.constraint(equalTo: sidebar.rightAnchor).isActive = true
     }
+    for view in [files, browser] {
+      view.translatesAutoresizingMaskIntoConstraints = false
+      fileArea.addSubview(view)
+      view.leadingAnchor.constraint(equalTo: fileArea.leadingAnchor).isActive = true
+      view.trailingAnchor.constraint(equalTo: fileArea.trailingAnchor).isActive = true
+    }
+    browserHeight = browser.heightAnchor.constraint(equalToConstant: 0)
+    openFilesHeight = files.heightAnchor.constraint(equalToConstant: 0)
+    NSLayoutConstraint.activate([
+      files.topAnchor.constraint(equalTo: fileArea.topAnchor),
+      files.bottomAnchor.constraint(equalTo: browser.topAnchor),
+      browser.bottomAnchor.constraint(equalTo: fileArea.bottomAnchor),
+    ])
+    browser.onOpen = { [weak self] url in self?.load([url]) }
+    browser.onClose = { [weak self] in self?.updateSidebar() }
     contentsHeight = contents.heightAnchor.constraint(equalToConstant: 0)
     contentsHeight.priority = .defaultHigh
-    filesCollapsed = files.heightAnchor.constraint(equalToConstant: 0)
-    filesMinimum = files.heightAnchor.constraint(greaterThanOrEqualToConstant: 90)
+    filesCollapsed = fileArea.heightAnchor.constraint(equalToConstant: 0)
+    filesMinimum = fileArea.heightAnchor.constraint(greaterThanOrEqualToConstant: 90)
     filesMinimum.priority = .init(999)
     NSLayoutConstraint.activate([
-      files.topAnchor.constraint(equalTo: sidebar.topAnchor),
-      files.bottomAnchor.constraint(equalTo: contents.topAnchor),
+      fileArea.topAnchor.constraint(equalTo: sidebar.topAnchor),
+      fileArea.bottomAnchor.constraint(equalTo: contents.topAnchor),
       contents.bottomAnchor.constraint(equalTo: sidebar.bottomAnchor),
       contentsHeight, filesMinimum,
       splitter.centerYAnchor.constraint(equalTo: contents.topAnchor),
@@ -130,24 +145,33 @@ extension Folio {
   }
 
   @objc func toggleSidebar() {
-    guard docs.count > 1 || contentsVisible else { return }
+    guard docs.count > 1 || !browser.isEmpty || contentsVisible else { return }
     sidebarHidden.toggle()
     updateSidebar(animated: true)
     if !sidebarHidden { refreshContents() }
   }
 
   func updateSidebar(animated: Bool = false) {
-    let single = docs.count < 2
+    let single = docs.count < 2 && browser.isEmpty
     let hidden = (single && !contentsVisible) || sidebarHidden
     sidebarButton.isEnabled = !single || contentsVisible
     let pinned = contentsVisible && !hidden
     contentsButton.image = NSImage(
       systemSymbolName: pinned ? "pin.fill" : "list.bullet.indent", accessibilityDescription: nil)
     contentsButton.contentTintColor = pinned ? .controlAccentColor : nil
-    files.isHidden = single
+    fileArea.isHidden = single
+    browser.isHidden = browser.isEmpty
+    files.isHidden = docs.count < 2
+    openFilesHeight.isActive = false
+    browserHeight.isActive = browser.isEmpty
+    if !browser.isEmpty {
+      openFilesHeight.constant = files.isHidden ? 0 : min(120, CGFloat(docs.count) * 40 + 8)
+      openFilesHeight.isActive = true
+    }
     if contentsVisible { contents.isHidden = false }
     splitter.isHidden = single || !contentsVisible
     contentsHeight.isActive = !single || !contentsVisible
+    filesMinimum.constant = browser.isEmpty ? 90 : openFilesHeight.constant + 90
     filesMinimum.isActive = !single
     filesCollapsed.isActive = single && contentsVisible
     let preferred = UserDefaults.standard.object(forKey: "contentsHeight") as? CGFloat ?? 310
@@ -163,7 +187,7 @@ extension Folio {
         if !single { contentsHeight.animator().constant = height }
       } completionHandler: { [weak self] in
         guard let self else { return }
-        self.sidebar.isHidden = self.sidebarHidden || (self.docs.count < 2 && !self.contentsVisible)
+        self.sidebar.isHidden = self.sidebarHidden || (self.docs.count < 2 && self.browser.isEmpty && !self.contentsVisible)
         self.contents.isHidden = !self.contentsVisible
       }
     } else {

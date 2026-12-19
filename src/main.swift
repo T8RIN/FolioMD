@@ -24,7 +24,11 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     150, min(400, UserDefaults.standard.object(forKey: "sidebarWidth") as? CGFloat ?? 230))
   let sidebar = NSVisualEffectView()
   lazy var formattingBar = makeFormattingBar()
+  let fileArea = NSView()
+  let browser = FolderBrowser()
   let files = NSScrollView()
+  var browserHeight: NSLayoutConstraint!
+  var openFilesHeight: NSLayoutConstraint!
   let contents = ContentsList()
   let splitter = SidebarDivider()
   var contentsHeight: NSLayoutConstraint!
@@ -33,7 +37,7 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
   var contentsVisible = UserDefaults.standard.bool(forKey: "contentsVisible")
   var pendingOutline: DispatchWorkItem?
   let backdrop = NSVisualEffectView()
-  let editor = NSTextView.scrollableTextView()
+  let editor = SourceTextView.scrollableTextView()
   var text: NSTextView { editor.documentView as! NSTextView }
   let reading = ModeButton(title: tr("Reading"), target: nil, action: nil)
   let source = ModeButton(title: tr("Source code"), target: nil, action: nil)
@@ -149,7 +153,11 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
     toolbar.displayMode = .iconOnly
     toolbar.delegate = self
     window.toolbar = toolbar
-    let root = window.contentView!
+    let root = FileDropView(frame: window.contentView!.frame)
+    window.contentView = root
+    root.registerForDraggedTypes([.fileURL])
+    root.onDrop = { [weak self] urls in self?.load(urls) }
+    web.unregisterDraggedTypes()
     let layout = window.contentLayoutGuide as! NSLayoutGuide
     backdrop.postsFrameChangedNotifications = true
     NotificationCenter.default.addObserver(
@@ -264,8 +272,14 @@ final class Folio: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVie
 
   func load(_ urls: [URL]) {
     var first: Document?
-    for url in urls.map({ $0.standardizedFileURL }) where url.isFileURL {
+    for url in urls.map({ $0.folioFileURL }) where url.isFileURL {
       do {
+        if url.hasDirectoryPath {
+          try browser.add(url)
+          sidebarHidden = false
+          updateSidebar()
+          continue
+        }
         let d: Document
         if let existing = docs.first(where: { $0.url == url }) {
           d = existing

@@ -103,6 +103,7 @@ The app and DMG appear in `build/` for your Mac’s architecture.
 
 # 🌟 UI tweaks
 
+- Drop folders from Finder or select them with **⌘O**. Expand subfolders and click a Markdown or text file to open it. Closing a folder keeps its open documents.
 - Drag files to reorder them. Press **⌃⌘S** to hide or restore the sidebar.
 - Choose **Show in Sidebar** in the outline menu. Drag the horizontal divider to adjust its height.
 - Drag the divider between the source and preview to give either pane more room.
