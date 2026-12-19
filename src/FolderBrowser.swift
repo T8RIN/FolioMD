@@ -59,19 +59,11 @@ final class FolderBrowser: NSScrollView, NSOutlineViewDataSource, NSOutlineViewD
     }
   }
 
-  func outlineView(_ outlineView: NSOutlineView, shouldExpandItem item: Any) -> Bool {
-    guard let folder = item as? FolderItem else { return false }
-    do {
-      if folder.children == nil { try folder.refresh() }
-      return true
-    } catch {
-      app.presentError(error)
-      return false
-    }
-  }
-
   func outlineView(_ outlineView: NSOutlineView, numberOfChildrenOfItem item: Any?) -> Int {
     guard let folder = item as? FolderItem else { return roots.count }
+    if folder.children == nil {
+      do { try folder.refresh() } catch { DispatchQueue.main.async { app.presentError(error) } }
+    }
     return folder.children?.count ?? 0
   }
 
@@ -92,14 +84,16 @@ final class FolderBrowser: NSScrollView, NSOutlineViewDataSource, NSOutlineViewD
     label.lineBreakMode = .byTruncatingMiddle
     label.toolTip = node.url.path
     let icon = NSImageView()
-    icon.image = NSImage(systemSymbolName: node.isFolder ? "folder" : "doc", accessibilityDescription: nil)
+    icon.image = NSImage(
+      systemSymbolName: node.isFolder ? "folder" : "doc", accessibilityDescription: nil)
     icon.contentTintColor = node.isFolder ? .controlAccentColor : .secondaryLabelColor
     let row = NSStackView(views: [icon, label])
     row.spacing = 5
     if roots.contains(node) {
       label.font = .boldSystemFont(ofSize: 13)
       let close = NSButton(
-        image: NSImage(systemSymbolName: "xmark.circle.fill", accessibilityDescription: tr("Close Folder"))!,
+        image: NSImage(
+          systemSymbolName: "xmark.circle.fill", accessibilityDescription: tr("Close Folder"))!,
         target: self, action: #selector(closeRoot(_:)))
       close.toolTip = tr("Close Folder")
       close.isBordered = false

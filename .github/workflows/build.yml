@@ -12,9 +12,16 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+      - name: Test folder navigation
+        run: |
+          swiftc -swift-version 5 src/Folder.swift src/FolderBrowser.swift Tests/main.swift -o "$RUNNER_TEMP/test-folders"
+          "$RUNNER_TEMP/test-folders"
       - run: npm ci
       - run: ./build.sh --dmg
-      - run: hdiutil verify build/FolioMD.dmg
+      - run: |
+          lipo -verify_arch arm64 "build/Folio MD.app/Contents/MacOS/FolioMD"
+          hdiutil verify build/FolioMD.dmg
+          shasum -a 256 build/FolioMD.dmg
       - uses: actions/upload-artifact@v6
         with:
           name: FolioMD

@@ -27,7 +27,8 @@ final class FolderItem: NSObject {
       return FolderItem(entry, isFolder: false)
     }.sorted {
       if $0.isFolder != $1.isFolder { return $0.isFolder }
-      return $0.url.lastPathComponent.localizedStandardCompare($1.url.lastPathComponent) == .orderedAscending
+      return $0.url.lastPathComponent.localizedStandardCompare($1.url.lastPathComponent)
+        == .orderedAscending
     }
   }
 }

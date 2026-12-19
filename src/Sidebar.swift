@@ -171,6 +171,7 @@ extension Folio {
     if contentsVisible { contents.isHidden = false }
     splitter.isHidden = single || !contentsVisible
     contentsHeight.isActive = !single || !contentsVisible
+    filesMinimum.constant = browser.isEmpty ? 90 : openFilesHeight.constant + 90
     filesMinimum.isActive = !single
     filesCollapsed.isActive = single && contentsVisible
     let preferred = UserDefaults.standard.object(forKey: "contentsHeight") as? CGFloat ?? 310

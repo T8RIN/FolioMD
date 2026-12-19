@@ -4,8 +4,9 @@ final class FileDropView: NSView {
   var onDrop: (([URL]) -> Void)?
 
   private func urls(_ sender: NSDraggingInfo) -> [URL] {
-    let items = sender.draggingPasteboard.readObjects(
-      forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+    let items =
+      sender.draggingPasteboard.readObjects(
+        forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
     return items.filter {
       $0.hasDirectoryPath || FolderItem.extensions.contains($0.pathExtension.lowercased())
     }
