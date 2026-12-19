@@ -1,0 +1,21 @@
+name: Build Folio MD
+on: [push]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: ./build.sh --dmg
+      - run: hdiutil verify build/FolioMD.dmg
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FolioMD
+          path: build/FolioMD.dmg
